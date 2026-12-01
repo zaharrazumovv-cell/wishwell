@@ -695,3 +695,199 @@ select:focus {
     justify-content: center;
   }
 }
+
+/* WISHWELL — INDIVIDUAL NEED DETAIL PAGE */
+
+.need-detail-page {
+  min-height: 75vh;
+  padding: 48px 0 110px;
+  animation: detailFadeIn .45s ease both;
+}
+
+.need-detail-page.hidden {
+  display: none !important;
+}
+
+.need-detail-page > .container {
+  max-width: 900px;
+}
+
+#backToNeeds {
+  margin-bottom: 30px;
+  color: var(--muted);
+}
+
+#backToNeeds:hover {
+  color: var(--accent);
+}
+
+.need-detail-loading {
+  color: var(--muted);
+  padding: 50px 0;
+  text-align: center;
+}
+
+.need-detail-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(26px, 5vw, 58px);
+  border: 1px solid rgba(181,211,219,.13);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(101,227,209,.075), transparent 38%),
+    linear-gradient(145deg, #121d24, #0d151c);
+  box-shadow: 0 24px 80px rgba(0,0,0,.24);
+}
+
+.need-detail-card > .story-category {
+  display: inline-flex;
+  margin-bottom: 22px;
+  padding: 7px 12px;
+  border: 1px solid rgba(101,227,209,.2);
+  border-radius: 30px;
+  background: rgba(101,227,209,.07);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.need-detail-card h1 {
+  max-width: 760px;
+  margin: 0 0 22px;
+  color: var(--text);
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.need-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.need-detail-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 30px 0 38px;
+  padding: 24px 26px;
+  border: 1px solid rgba(101,227,209,.18);
+  border-radius: 15px;
+  background: rgba(101,227,209,.045);
+}
+
+.need-detail-amount small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.need-detail-amount strong {
+  color: var(--accent);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.need-detail-card h2 {
+  margin: 34px 0 12px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.need-detail-card p {
+  margin: 0;
+  color: #b6c5c6;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.need-detail-card .need-detail-story {
+  white-space: normal;
+}
+
+.need-detail-notice {
+  margin-top: 40px;
+  padding: 17px 19px;
+  border: 1px solid rgba(101,227,209,.14);
+  border-radius: 12px;
+  background: rgba(101,227,209,.045);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@keyframes detailFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .need-detail-page {
+    padding: 25px 0 75px;
+  }
+
+  .need-detail-page > .container {
+    width: calc(100% - 28px);
+  }
+
+  #backToNeeds {
+    margin-bottom: 19px;
+    min-height: 42px;
+  }
+
+  .need-detail-card {
+    padding: 24px 19px;
+    border-radius: 17px;
+  }
+
+  .need-detail-card h1 {
+    font-size: 32px;
+  }
+
+  .need-detail-meta {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .need-detail-amount {
+    margin: 24px 0 30px;
+    padding: 20px;
+  }
+
+  .need-detail-card h2 {
+    margin-top: 28px;
+    font-size: 17px;
+  }
+
+  .need-detail-card p {
+    font-size: 13px;
+  }
+
+  .need-detail-notice {
+    margin-top: 30px;
+    padding: 14px;
+    font-size: 11px;
+  }
+}
