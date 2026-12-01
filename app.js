@@ -216,20 +216,27 @@ $('#wishForm').addEventListener('submit', async e => {
   const category = String(f.get('category') || '');
   const amount = Number(f.get('amount'));
 
-  if (name.length < 1 || name.length > 80) {
-    toast('Name must contain 1–80 characters.');
-    return;
-  }
 
-  if (item.length < 5 || item.length > 240) {
-    toast('Item description must contain 5–240 characters.');
-    return;
-  }
+if (name.length < 1 || name.length > 60) {
+  toast('Name must contain 1–60 characters.');
+  return;
+}
 
-  if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000) {
-    toast('Enter a valid amount.');
-    return;
-  }
+if (item.length < 5 || item.length > 140) {
+  toast('Item description must contain 5–140 characters.');
+  return;
+}
+
+if (!Number.isFinite(amount) || amount < 1 || amount > 100000) {
+  toast('Enter an amount between 1 and 100000 USD.');
+  return;
+}
+
+if (!loc || loc.length > 80 || story.length < 30 || story.length > 900) {
+  toast('Check your location and story (30–900 characters).');
+  return;
+}
+
 
   if (!loc || story.length < 30 || story.length > 3000) {
     toast('Check your location and story (30–3000 characters).');
