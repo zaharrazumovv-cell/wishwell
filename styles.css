@@ -106,3 +106,91 @@ footer{border-top:1px solid var(--line);background:#080e13}.footer-inner{min-hei
     transition: none;
   }
 }
+
+/* WISHWELL — PREMIUM INTERACTION LAYER */
+
+.story-card,
+.promise-card,
+.step-card {
+  transition:
+    transform .35s cubic-bezier(.2,.8,.2,1),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease;
+}
+
+.story-card:hover,
+.promise-card:hover,
+.step-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(101, 227, 209, .24);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .2);
+}
+
+.story-card:active {
+  transform: translateY(-1px);
+}
+
+.story-card a,
+.promise-card a {
+  transition: color .25s ease, opacity .25s ease;
+}
+
+.story-card a:hover,
+.promise-card a:hover {
+  color: #65E3D1;
+}
+
+.filter {
+  transition:
+    color .25s ease,
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+.filter:hover {
+  transform: translateY(-1px);
+}
+
+.filter:active {
+  transform: scale(.97);
+}
+
+input,
+textarea,
+select {
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(101, 227, 209, .65);
+  box-shadow: 0 0 0 3px rgba(101, 227, 209, .09);
+}
+
+@media (hover: none) {
+  .story-card:hover,
+  .promise-card:hover,
+  .step-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card,
+  .promise-card,
+  .step-card,
+  .filter,
+  input,
+  textarea,
+  select {
+    transition: none;
+  }
+}
