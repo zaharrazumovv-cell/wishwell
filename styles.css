@@ -17,3 +17,92 @@ footer{border-top:1px solid var(--line);background:#080e13}.footer-inner{min-hei
 @media(max-width:390px){.container{width:calc(100% - 32px)}.nav-actions{gap:6px}.nav-actions>.btn{padding-inline:8px}.brand{font-size:18px}.brand-mark{width:31px;height:31px}.language-select select{min-width:43px;padding-inline:7px 17px}.hero-actions .btn{width:100%}.preview-status{gap:7px}.preview-status>b{font-size:6px}.promise-grid{grid-template-columns:1fr}.promise-grid article{padding:18px}.footer-inner{grid-template-columns:1fr}.footer-inner>p{justify-self:start;text-align:left}}
 @media(min-width:681px) and (max-width:900px){.container{width:calc(100% - 56px)}.hero h1{font-size:clamp(40px,5vw,58px)}.hero-grid{grid-template-columns:1fr 1fr}.wish-preview{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* WISHWELL — HERO VISUAL ENHANCEMENT */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(720px, 100vw);
+  height: 560px;
+  top: -170px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse,
+    rgba(62, 190, 174, .13) 0%,
+    rgba(35, 115, 111, .055) 38%,
+    transparent 72%
+  );
+  filter: blur(35px);
+  animation: wishwell-ambient 12s ease-in-out infinite alternate;
+}
+
+.hero h1 {
+  text-wrap: balance;
+  letter-spacing: -.055em;
+}
+
+.hero p {
+  text-wrap: pretty;
+}
+
+.hero .btn,
+.hero a {
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    background-color .28s ease,
+    border-color .28s ease;
+}
+
+.hero .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(68, 210, 190, .14);
+}
+
+.hero .btn:active {
+  transform: translateY(0) scale(.98);
+}
+
+@keyframes wishwell-ambient {
+  from {
+    opacity: .65;
+    scale: .94;
+  }
+  to {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero::before {
+    width: 120vw;
+    height: 430px;
+    top: -100px;
+  }
+
+  .hero h1 {
+    letter-spacing: -.045em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+
+  .hero .btn,
+  .hero a {
+    transition: none;
+  }
+}
