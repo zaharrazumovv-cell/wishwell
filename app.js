@@ -45,28 +45,61 @@ function openNeed(id){
   loadNeedDetail(id);
 }
 
-async function loadNeedDetail(id){
-  showMainSections(false);
-  const content = $('#needDetailContent');
-  content.textContent = language === 'ru'
-    ? 'Загружаем заявку…'
-    : 'Loading request…';
 
-  const {data: need, error} = await db
+async function loadNeedDetail(id) {
+  showMainSections(false);
+
+  const content = $('#needDetailContent');
+
+  const text = {
+    ru: {
+      loading: 'Загружаем заявку…',
+      notFound: 'Заявка не найдена или больше не опубликована.',
+      target: 'НЕОБХОДИМАЯ СУММА',
+      item: 'Что именно необходимо',
+      story: 'История',
+      notice: 'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.'
+    },
+    be: {
+      loading: 'Загружаем заяўку…',
+      notFound: 'Заяўка не знойдзена або больш не апублікаваная.',
+      target: 'НЕАБХОДНАЯ СУМА',
+      item: 'Што менавіта неабходна',
+      story: 'Гісторыя',
+      notice: 'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.'
+    },
+    en: {
+      loading: 'Loading request…',
+      notFound: 'Request not found or no longer published.',
+      target: 'TARGET AMOUNT',
+      item: 'What is needed',
+      story: 'The story',
+      notice: 'Payments are not enabled yet. This page is for viewing the request.'
+    }
+  }[language] || {
+    loading: 'Loading request…',
+    notFound: 'Request not found or no longer published.',
+    target: 'TARGET AMOUNT',
+    item: 'What is needed',
+    story: 'The story',
+    notice: 'Payments are not enabled yet.'
+  };
+
+  content.textContent = text.loading;
+
+  const { data: need, error } = await db
     .from('needs')
     .select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at')
     .eq('id', id)
     .eq('status', 'published')
     .maybeSingle();
 
-  if(error || !need){
-    content.textContent = language === 'ru'
-      ? 'Заявка не найдена или больше не опубликована.'
-      : 'Request not found or no longer published.';
+  if (error || !need) {
+    content.textContent = text.notFound;
     return;
   }
 
-  const {data: profile} = await db
+  const { data: profile } = await db
     .from('profiles')
     .select('display_name')
     .eq('id', need.owner_id)
@@ -75,7 +108,7 @@ async function loadNeedDetail(id){
   const name = profile?.display_name || 'Wishwell member';
   const location = [need.city, need.country].filter(Boolean).join(', ');
   const amount = Number(need.target_amount).toLocaleString(
-    language === 'ru' ? 'ru-RU' : 'en-US'
+    language === 'ru' ? 'ru-RU' : language === 'be' ? 'be-BY' : 'en-US'
   ) + ' ' + need.currency;
 
   content.innerHTML = `
@@ -87,21 +120,20 @@ async function loadNeedDetail(id){
         <span>${esc(location)}</span>
       </div>
       <div class="need-detail-amount">
-        <small>${language === 'ru' ? 'НЕОБХОДИМАЯ СУММА' : 'TARGET AMOUNT'}</small>
+        <small>${text.target}</small>
         <strong>${esc(amount)}</strong>
       </div>
-      <h2>${language === 'ru' ? 'Что именно необходимо' : 'What is needed'}</h2>
+      <h2>${text.item}</h2>
       <p>${esc(need.item_description)}</p>
-      <h2>${language === 'ru' ? 'История' : 'The story'}</h2>
+      <h2>${text.story}</h2>
       <p class="need-detail-story">${esc(need.story).replace(/\n/g, '<br>')}</p>
       <div class="need-detail-notice">
-        ${language === 'ru'
-          ? 'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.'
-          : 'Payments are not enabled yet. This page is for viewing the request.'}
+        ${text.notice}
       </div>
     </article>
   `;
 }
+
 
 function syncNeedPage(){
   const id = new URLSearchParams(window.location.search).get('need');
