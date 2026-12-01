@@ -33,6 +33,61 @@ const categoryName=c=>t(({Education:'categoryEducation',Creative:'categoryCreati
 function renderNeeds(){const query=$('#searchInput').value.trim().toLowerCase(),items=allNeeds.filter(n=>(activeCategory==='All'||n.category===activeCategory)&&[n.title,n.story,n.item_description,n.country,n.profile?.display_name||''].join(' ').toLowerCase().includes(query));$('#storyGrid').innerHTML=items.map(n=>{const name=n.profile?.display_name||'Wishwell member',initial=esc((name.trim()[0]||'W').toUpperCase()),loc=[n.city,n.country].filter(Boolean).join(', ');return '<article class="story-card"><div class="story-card-top"><div class="story-initial" aria-hidden="true">'+initial+'</div><div class="story-meta"><span class="story-name">'+esc(name)+'</span><span class="story-location">'+esc(loc)+'</span></div><span class="story-category">'+esc(categoryName(n.category))+'</span></div><div class="story-body"><h3>'+esc(n.title)+'</h3><p>'+esc(n.story.slice(0,170))+(n.story.length>170?'…':'')+'</p><div class="story-need">'+esc(n.item_description)+'</div><div class="story-bottom"><span class="story-status">'+esc(t('statusPublished'))+'</span><strong class="story-amount">'+Number(n.target_amount).toLocaleString(language==='en'?'en-US':language==='ru'?'ru-RU':'be-BY')+' '+esc(n.currency.trim())+'</strong></div></div></article>'}).join('');$('#emptyState').classList.toggle('hidden',items.length>0);$('#emptyState h3').textContent=query||activeCategory!=='All'?t('noResults'):t('emptyTitle');$('#emptyState p').textContent=t('emptyText')}
 async function loadNeeds(){const grid=$('#storyGrid');grid.innerHTML='<div class="loading-state">'+t('loading')+'</div>';const {data,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('status','published').order('created_at',{ascending:false}).limit(60);if(error){grid.innerHTML='';$('#emptyState').classList.remove('hidden');$('#emptyState h3').textContent=t('loadError');$('#emptyState p').textContent=error.message;return}const ids=[...new Set((data||[]).map(n=>n.owner_id))];let profiles={};if(ids.length){const p=await db.from('profiles').select('id,display_name').in('id',ids);if(!p.error)(p.data||[]).forEach(row=>profiles[row.id]=row)}allNeeds=(data||[]).map(n=>({...n,profile:profiles[n.owner_id]}));renderNeeds()}
 $('#filters').addEventListener('click',e=>{const btn=e.target.closest('[data-category]');if(!btn)return;activeCategory=btn.dataset.category;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));renderNeeds()});$('#searchInput').addEventListener('input',renderNeeds);
-$('#wishForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser){toast(t('loginPrompt'));return}const f=new FormData(e.currentTarget),loc=String(f.get('location')).trim(),item=String(f.get('item')).trim(),payload={owner_id:currentUser.id,title:item.length>=10?item:'Help needed: '+item,story:String(f.get('story')).trim(),item_description:item,category:String(f.get('category')),country:loc,target_amount:Number(f.get('amount')),currency:'USD',status:'pending_review'},button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent=t('authWait');try{const {error}=await db.from('needs').insert(payload);if(error)throw error;closeWish();e.currentTarget.reset();toast(t('submitSuccess'))}catch(err){toast(err.message||t('submitError'))}finally{button.disabled=false;button.innerHTML='<span data-i18n="saveStory">'+t('saveStory')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'}});
+
+$('#wishForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  if (!currentUser) {
+    toast(t('loginPrompt'));
+    return;
+  }
+
+  const f = new FormData(form);
+  const loc = String(f.get('location')).trim();
+  const item = String(f.get('item')).trim();
+  const story = String(f.get('story')).trim();
+
+  if (item.length < 5 || item.length > 240) {
+    toast('Please enter an item description between 5 and 240 characters.');
+    return;
+  }
+
+  const payload = {
+    owner_id: currentUser.id,
+    title: item.length >= 10 ? item : 'Help needed: ' + item,
+    story,
+    item_description: item,
+    category: String(f.get('category')),
+    country: loc,
+    target_amount: Number(f.get('amount')),
+    currency: 'USD',
+    status: 'pending_review'
+  };
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = t('authWait');
+
+  try {
+    const { error } = await db.from('needs').insert(payload);
+
+    if (error) throw error;
+
+    closeWish();
+    form.reset();
+    toast(t('submitSuccess'));
+  } catch (err) {
+    toast(err.message || t('submitError'));
+  } finally {
+    button.disabled = false;
+    button.innerHTML =
+      '<span data-i18n="saveStory">' + t('saveStory') +
+      '</span><svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M7 17 17 7M7 7h10v10"/></svg>';
+  }
+});
+e.preventDefault();if(!currentUser){toast(t('loginPrompt'));return}const f=new FormData(e.currentTarget),loc=String(f.get('location')).trim(),item=String(f.get('item')).trim(),payload={owner_id:currentUser.id,title:item.length>=10?item:'Help needed: '+item,story:String(f.get('story')).trim(),item_description:item,category:String(f.get('category')),country:loc,target_amount:Number(f.get('amount')),currency:'USD',status:'pending_review'},button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent=t('authWait');try{const {error}=await db.from('needs').insert(payload);if(error)throw error;closeWish();e.currentTarget.reset();toast(t('submitSuccess'))}catch(err){toast(err.message||t('submitError'))}finally{button.disabled=false;button.innerHTML='<span data-i18n="saveStory">'+t('saveStory')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'}});
 function revealOnScroll(){const els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(el=>el.classList.add('is-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});els.forEach(el=>io.observe(el))}
 (async()=>{applyLanguage(language);revealOnScroll();await refreshSession();await loadNeeds();db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;refreshSession()})})();
