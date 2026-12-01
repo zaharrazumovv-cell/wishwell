@@ -373,3 +373,75 @@ select:focus {
     transition: none;
   }
 }
+
+/* WISHWELL — MOBILE HEADER FIX */
+
+@media (max-width: 760px) {
+  .nav-wrap {
+    min-height: 66px;
+    gap: 12px;
+  }
+
+  .brand {
+    flex-shrink: 0;
+    font-size: 19px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-actions {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .nav-actions .btn-small {
+    display: none;
+  }
+
+  .nav-actions .text-btn {
+    display: inline-flex;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+
+  .language-select select {
+    min-height: 38px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .menu-btn {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+}
+
+@media (max-width: 390px) {
+  .nav-wrap {
+    gap: 7px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .nav-actions .text-btn {
+    font-size: 11px;
+  }
+}
