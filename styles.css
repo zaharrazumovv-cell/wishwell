@@ -445,3 +445,93 @@ select:focus {
     font-size: 11px;
   }
 }
+
+/* WISHWELL — MOBILE HERO REFINEMENT */
+
+@media (max-width: 680px) {
+  .hero {
+    padding-top: 54px;
+    padding-bottom: 58px;
+  }
+
+  .hero-grid {
+    gap: 30px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    margin: 20px 0 18px;
+    font-size: clamp(39px, 10.5vw, 47px);
+    line-height: 1.09;
+    letter-spacing: -.05em;
+  }
+
+  .hero-lede {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .hero-actions .btn {
+    min-height: 54px;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .hero-footnote {
+    margin-top: 24px;
+    font-size: 10px;
+  }
+
+  .hero-visual {
+    padding: 0 2px 12px;
+  }
+
+  .wish-preview {
+    padding: 19px;
+    border-radius: 17px;
+  }
+
+  .preview-person {
+    padding-block: 18px 16px;
+  }
+
+  .preview-content h2 {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .preview-content p {
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .preview-amount {
+    margin-top: 18px;
+  }
+
+  .preview-amount strong {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero {
+    padding-top: 46px;
+    padding-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .wish-preview {
+    padding: 16px;
+  }
+}
