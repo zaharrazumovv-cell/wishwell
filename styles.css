@@ -891,3 +891,114 @@ select:focus {
     font-size: 11px;
   }
 }
+
+/* WISHWELL — DETAIL PAGE ALIGNMENT REFINEMENT */
+
+.need-detail-page {
+  padding: 38px 0 90px;
+}
+
+.need-detail-page > .container {
+  width: min(100% - 48px, 860px);
+  margin-inline: auto;
+}
+
+#backToNeeds {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.need-detail-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(28px, 5vw, 52px);
+  border-radius: 20px;
+}
+
+.need-detail-card > .story-category {
+  margin-bottom: 20px;
+}
+
+.need-detail-card h1 {
+  max-width: 700px;
+  margin: 0 0 20px;
+  text-align: left;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+
+.need-detail-meta {
+  align-items: center;
+  gap: 10px 24px;
+  padding: 18px 0 25px;
+  line-height: 1.6;
+}
+
+.need-detail-amount {
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 26px 0 34px;
+  padding: 22px 24px;
+}
+
+.need-detail-card h2 {
+  margin: 32px 0 12px;
+  text-align: left;
+}
+
+.need-detail-card p {
+  max-width: 720px;
+  text-align: left;
+  line-height: 1.85;
+}
+
+.need-detail-notice {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 34px;
+}
+
+@media (max-width: 680px) {
+  .need-detail-page {
+    padding: 22px 0 60px;
+  }
+
+  .need-detail-page > .container {
+    width: calc(100% - 32px);
+  }
+
+  .need-detail-card {
+    padding: 25px 20px;
+    border-radius: 16px;
+  }
+
+  .need-detail-card h1 {
+    font-size: clamp(29px, 8vw, 35px);
+    line-height: 1.15;
+  }
+
+  .need-detail-meta {
+    align-items: flex-start;
+    gap: 7px;
+    padding-bottom: 20px;
+  }
+
+  .need-detail-amount {
+    margin: 22px 0 28px;
+    padding: 19px;
+  }
+
+  .need-detail-card h2 {
+    margin-top: 27px;
+  }
+
+  .need-detail-card p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
