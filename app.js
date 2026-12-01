@@ -137,6 +137,7 @@ $('#backToNeeds').addEventListener('click', () => {
 window.addEventListener('popstate', syncNeedPage);async function loadNeeds(){const grid=$('#storyGrid');grid.innerHTML='<div class="loading-state">'+t('loading')+'</div>';const {data,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('status','published').order('created_at',{ascending:false}).limit(60);if(error){grid.innerHTML='';$('#emptyState').classList.remove('hidden');$('#emptyState h3').textContent=t('loadError');$('#emptyState p').textContent=error.message;return}const ids=[...new Set((data||[]).map(n=>n.owner_id))];let profiles={};if(ids.length){const p=await db.from('profiles').select('id,display_name').in('id',ids);if(!p.error)(p.data||[]).forEach(row=>profiles[row.id]=row)}allNeeds=(data||[]).map(n=>({...n,profile:profiles[n.owner_id]}));renderNeeds()}
 $('#filters').addEventListener('click',e=>{const btn=e.target.closest('[data-category]');if(!btn)return;activeCategory=btn.dataset.category;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));renderNeeds()});$('#searchInput').addEventListener('input',renderNeeds);
 
+
 $('#wishForm').addEventListener('submit', async e => {
   e.preventDefault();
 
@@ -148,32 +149,57 @@ $('#wishForm').addEventListener('submit', async e => {
   }
 
   const f = new FormData(form);
-  const loc = String(f.get('location')).trim();
-  const item = String(f.get('item')).trim();
-  const story = String(f.get('story')).trim();
+  const name = String(f.get('name') || '').trim();
+  const loc = String(f.get('location') || '').trim();
+  const item = String(f.get('item') || '').trim();
+  const story = String(f.get('story') || '').trim();
+  const category = String(f.get('category') || '');
+  const amount = Number(f.get('amount'));
 
-  if (item.length < 5 || item.length > 240) {
-    toast('Please enter an item description between 5 and 240 characters.');
+  if (name.length < 1 || name.length > 80) {
+    toast('Name must contain 1–80 characters.');
     return;
   }
 
-  const payload = {
-    owner_id: currentUser.id,
-    title: item.length >= 10 ? item : 'Help needed: ' + item,
-    story,
-    item_description: item,
-    category: String(f.get('category')),
-    country: loc,
-    target_amount: Number(f.get('amount')),
-    currency: 'USD',
-    status: 'pending_review'
-  };
+  if (item.length < 5 || item.length > 240) {
+    toast('Item description must contain 5–240 characters.');
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000) {
+    toast('Enter a valid amount.');
+    return;
+  }
+
+  if (!loc || story.length < 30 || story.length > 3000) {
+    toast('Check your location and story (30–3000 characters).');
+    return;
+  }
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   button.textContent = t('authWait');
 
   try {
+    const { error: profileError } = await db
+      .from('profiles')
+      .update({ display_name: name })
+      .eq('id', currentUser.id);
+
+    if (profileError) throw profileError;
+
+    const payload = {
+      owner_id: currentUser.id,
+      title: item.length >= 10 ? item : 'Help needed: ' + item,
+      story,
+      item_description: item,
+      category,
+      country: loc,
+      target_amount: amount,
+      currency: 'USD',
+      status: 'pending_review'
+    };
+
     const { error } = await db.from('needs').insert(payload);
 
     if (error) throw error;
@@ -181,6 +207,7 @@ $('#wishForm').addEventListener('submit', async e => {
     closeWish();
     form.reset();
     toast(t('submitSuccess'));
+    await loadNeeds();
   } catch (err) {
     toast(err.message || t('submitError'));
   } finally {
@@ -191,6 +218,7 @@ $('#wishForm').addEventListener('submit', async e => {
       '<path d="M7 17 17 7M7 7h10v10"/></svg>';
   }
 });
+
 function revealOnScroll(){const els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(el=>el.classList.add('is-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});els.forEach(el=>io.observe(el))}
 (async()=>{
   applyLanguage(language);
