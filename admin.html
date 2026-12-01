@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080d12">
+<title>Wishwell — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d12;--panel:#101a21;--line:#26343a;--text:#edf5f3;--muted:#91a39f;--teal:#65e3d1;--red:#ff9292}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#15302e 0,transparent 35%),var(--bg);color:var(--text);font-family:Manrope,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1120px)/2));background:#080d12e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
+.brand{font-size:21px;font-weight:800;letter-spacing:-1px}
+.brand b{color:var(--teal)}
+.admin-tag{font-size:9px;letter-spacing:2px;color:var(--teal);margin-left:10px}
+.header-right{display:flex;align-items:center;gap:15px}
+.muted{color:var(--muted);font-size:10px}
+button{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#17242b;color:var(--text);font-size:11px;font-weight:700}
+button:hover{border-color:var(--teal)}
+main{max-width:1120px;width:calc(100% - 36px);margin:48px auto 70px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.kicker{font-size:9px;letter-spacing:2px;color:var(--teal);font-weight:800}
+h1{font-size:clamp(34px,5vw,51px);letter-spacing:-3px;margin:12px 0}
+h1 em{color:var(--teal);font-style:normal}
+.intro p{font-size:12px;color:var(--muted);line-height:1.8;max-width:540px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat,.panel{background:linear-gradient(145deg,#121f27,#0e171d);border:1px solid var(--line);border-radius:15px}
+.stat{padding:18px}
+.stat span{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font-size:30px;margin:7px 0;letter-spacing:-2px}
+.panel{padding:23px;margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+h2{font-size:18px;letter-spacing:-.7px;margin:7px 0}
+.search{width:min(300px,100%);background:#0b1318;border:1px solid var(--line);border-radius:9px;padding:11px;color:white;font-size:11px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:17px}
+.tab{white-space:nowrap;color:var(--muted);background:transparent}
+.tab.active{background:#17332f;color:var(--teal);border-color:#315b54}
+.tab b{margin-left:5px}
+.list{display:grid;gap:12px}
+.request{border:1px solid var(--line);border-radius:12px;background:#ffffff05;padding:18px}
+.request-head{display:flex;justify-content:space-between;gap:12px}
+.request h3{font-size:15px;margin:0 0 7px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:9px;line-height:1.8}
+.status{font-size:8px;letter-spacing:1px;text-transform:uppercase;border:1px solid #8e7844;color:#eacb83;border-radius:20px;padding:6px 9px;height:max-content;white-space:nowrap}
+.status.published{color:var(--teal);border-color:#326b60}
+.status.rejected{color:var(--red);border-color:#744343}
+.details{display:grid;grid-template-columns:1fr 180px;gap:20px;margin-top:18px}
+.label{font-size:8px;letter-spacing:1.4px;color:#71827e;text-transform:uppercase;margin-bottom:6px}
+.value{font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+.story{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.reason{color:#ffaaaa;background:#ff92920d;padding:10px;border-radius:8px;margin-top:10px;font-size:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.approve{background:var(--teal);color:#08201e;border-color:var(--teal)}
+.reject{color:#ffaaaa;border-color:#744343;background:#ff92920d}
+.empty,.loading{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+.audit-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:10px}
+.audit-row:last-child{border:0}
+.audit-row small{display:block;color:var(--muted);margin-top:5px}
+.audit-time{color:var(--muted);white-space:nowrap;font-size:9px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#dffbf5;color:#09201c;padding:12px 17px;border-radius:9px;font-size:11px;font-weight:700;transition:.2s;z-index:10;max-width:90%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:9px}
+@media(max-width:700px){
+ header{height:62px;padding:0 14px}.header-right{gap:8px}.admin-email{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ main{margin:32px auto 50px;width:calc(100% - 26px)}
+ .intro{display:block}.intro button{margin-top:18px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:14px}
+ .panel{padding:15px 12px}.panel-head{align-items:flex-start;flex-direction:column}
+ .search{width:100%}.details{grid-template-columns:1fr;gap:13px}
+ .request{padding:14px}.request h3{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="./"> <b>w</b> wishwell <span class="admin-tag">ADMIN</span></a>
+ <div class="header-right">
+  <span class="muted admin-email" id="email">Checking…</span>
+  <button id="logout">Sign out</button>
+ </div>
+</header>
+
+<main>
+ <section class="intro">
+  <div>
+   <div class="kicker">WISHWELL CONTROL CENTER</div>
+   <h1>Moderation <em>workspace.</em></h1>
+   <p>Review incoming needs, publish legitimate requests and maintain a transparent moderation history.</p>
+  </div>
+  <button id="refresh">↻ Refresh data</button>
+ </section>
+
+ <div id="access" class="panel muted">Checking administrator permissions…</div>
+
+ <div id="dashboard" class="hidden">
+  <section class="stats">
+   <article class="stat"><span>Awaiting review</span><strong id="pendingCount">—</strong><span>Needs your attention</span></article>
+   <article class="stat"><span>Published</span><strong id="publishedCount">—</strong><span>Visible publicly</span></article>
+   <article class="stat"><span>Rejected</span><strong id="rejectedCount">—</strong><span>Not approved</span></article>
+   <article class="stat"><span>Fulfilled</span><strong id="fulfilledCount">—</strong><span>Completed needs</span></article>
+  </section>
+
+  <section class="panel">
+   <div class="panel-head">
+    <div><div class="kicker">REQUEST MANAGEMENT</div><h2>Incoming needs</h2></div>
+    <input class="search" id="search" placeholder="Search title, author or location">
+   </div>
+   <nav class="tabs" id="tabs">
+    <button class="tab active" data-status="pending_review">Pending <b id="pendingTab">0</b></button>
+    <button class="tab" data-status="published">Published <b id="publishedTab">0</b></button>
+    <button class="tab" data-status="rejected">Rejected <b id="rejectedTab">0</b></button>
+    <button class="tab" data-status="all">All requests</button>
+   </nav>
+   <div class="list" id="requests"><div class="loading">Loading requests…</div></div>
+   <div id="empty" class="empty hidden">Nothing in this view.</div>
+  </section>
+
+  <section class="panel">
+   <div class="panel-head">
+    <div><div class="kicker">ACCOUNTABILITY</div><h2>Moderation activity</h2></div>
+    <span class="muted">Latest 30 actions</span>
+   </div>
+   <div id="audit"><div class="loading">Loading activity…</div></div>
+  </section>
+ </div>
+</main>
+<footer>Wishwell Admin · Small acts. Real change.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=window.supabase.createClient(
+ 'https://fyrrjkwkyzpgjeongzjx.supabase.co',
+ 'sb_publishable_VdYMwfqPam99TqtHX0VOkQ_W5SuCG1E'
+);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=v=>new Date(v).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+let rows=[],status='pending_review',timer;
+function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
+function accessError(message){$('#access').textContent=message;$('#access').style.color='#ff9292';$('#dashboard').classList.add('hidden')}
+async function init(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){accessError('You are not signed in. Return to the website and sign in first.');return}
+ if(session.user.app_metadata?.role!=='admin'){accessError('Access denied. Administrator permissions are required.');return}
+ $('#email').textContent=session.user.email;
+ $('#access').classList.add('hidden');
+ $('#dashboard').classList.remove('hidden');
+ await load();
+}
+async function load(){
+ $('#requests').innerHTML='<div class="loading">Loading requests…</div>';
+ const {data,error}=await db.from('needs')
+  .select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,status,rejection_reason,created_at')
+  .order('created_at',{ascending:false}).limit(250);
+ if(error){$('#requests').innerHTML='';toast('Could not load requests: '+error.message);return}
+ rows=data||[];
+ const ids=[...new Set(rows.map(r=>r.owner_id))];
+ let people={};
+ if(ids.length){
+  const p=await db.from('profiles').select('id,display_name').in('id',ids);
+  if(!p.error)(p.data||[]).forEach(x=>people[x.id]=x.display_name);
+ }
+ rows=rows.map(r=>({...r,author:people[r.owner_id]||'Wishwell member'}));
+ stats();render();await audit();
+}
+function stats(){
+ const n=s=>rows.filter(r=>r.status===s).length;
+ $('#pendingCount').textContent=n('pending_review');
+ $('#publishedCount').textContent=n('published');
+ $('#rejectedCount').textContent=n('rejected');
+ $('#fulfilledCount').textContent=n('fulfilled');
+ $('#pendingTab').textContent=n('pending_review');
+ $('#publishedTab').textContent=n('published');
+ $('#rejectedTab').textContent=n('rejected');
+}
+function render(){
+ const q=$('#search').value.trim().toLowerCase();
+ const found=rows.filter(r=>(status==='all'||r.status===status)&&[r.title,r.story,r.item_description,r.country,r.city,r.author].join(' ').toLowerCase().includes(q));
+ $('#requests').innerHTML=found.map(r=>{
+  const loc=[r.city,r.country].filter(Boolean).map(esc).join(', ');
+  const can=r.status==='pending_review';
+  const amount=Number(r.target_amount).toLocaleString()+' '+esc((r.currency||'USD').trim());
+  return '<article class="request"><div class="request-head"><div><h3>'+esc(r.title)+'</h3><div class="meta">By '+esc(r.author)+' · '+esc(loc||'Location not specified')+' · '+esc(date(r.created_at))+'</div></div><span class="status '+esc(r.status)+'">'+esc(r.status.replace('_',' '))+'</span></div>'+
+  '<div class="details"><div><div class="label">What is needed</div><div class="value">'+esc(r.item_description)+'</div><div class="story"><div class="label">Story</div><div class="value">'+esc(r.story)+'</div></div>'+
+  (r.rejection_reason?'<div class="reason">Rejection reason: '+esc(r.rejection_reason)+'</div>':'')+
+  '</div><div><div class="label">Category</div><div class="value">'+esc(r.category)+'</div><br><div class="label">Target amount</div><div class="value">'+amount+'</div><br><div class="label">Request ID</div><div class="value">'+esc(r.id)+'</div></div></div>'+
+  (can?'<div class="actions"><button class="approve" data-action="published" data-id="'+esc(r.id)+'">Approve & publish</button><button class="reject" data-action="rejected" data-id="'+esc(r.id)+'">Reject request</button></div>':'')+
+  '</article>';
+ }).join('');
+ $('#empty').classList.toggle('hidden',found.length>0);
+}
+async function review(id,decision,reason,button){
+ button.disabled=true;
+ const {error}=await db.rpc('admin_review_need',{
+  p_need_id:id,p_decision:decision,p_reason:reason
+ });
+ if(error){button.disabled=false;toast(error.message);return}
+ toast(decision==='published'?'Request published.':'Request rejected.');
+ await load();
+}
+$('#requests').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ if(b.dataset.action==='published'){
+  if(!confirm('Publish this request? It will become visible on the public website.'))return;
+  await review(b.dataset.id,'published',null,b);
+ }else{
+  const reason=prompt('Enter the rejection reason (5–500 characters):');
+  if(reason===null)return;
+  if(reason.trim().length<5||reason.trim().length>500){toast('Reason must contain 5–500 characters.');return}
+  await review(b.dataset.id,'rejected',reason.trim(),b);
+ }
+});
+$('#tabs').addEventListener('click',e=>{
+ const b=e.target.closest('[data-status]');if(!b)return;
+ status=b.dataset.status;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ render();
+});
+$('#search').addEventListener('input',render);
+$('#refresh').addEventListener('click',load);
+$('#logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='./'});
+async function audit(){
+ const {data,error}=await db.from('audit_logs').select('id,action,entity_type,entity_id,details,created_at').order('created_at',{ascending:false}).limit(30);
+ if(error){$('#audit').innerHTML='<div class="loading">Activity log unavailable: '+esc(error.message)+'</div>';return}
+ if(!data?.length){$('#audit').innerHTML='<div class="loading">No moderation actions yet.</div>';return}
+ $('#audit').innerHTML=data.map(r=>'<div class="audit-row"><div><strong>'+esc(r.action==='need_published'?'Published':r.action==='need_rejected'?'Rejected':r.action)+' · '+esc(r.details?.title||'Request')+'</strong><small>'+esc(r.entity_id||'')+'</small></div><time class="audit-time">'+esc(date(r.created_at))+'</time></div>').join('');
+}
+db.auth.onAuthStateChange((_event,session)=>{if(!session)accessError('Session ended. Please sign in again.')});
+init();
+</script>
+</body>
+</html>
