@@ -31,7 +31,110 @@ async function refreshSession(){const {data}=await db.auth.getSession();currentU
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const categoryName=c=>t(({Education:'categoryEducation',Creative:'categoryCreative',Essential:'categoryEssential',Community:'categoryCommunity'})[c]||c);
 function renderNeeds(){const query=$('#searchInput').value.trim().toLowerCase(),items=allNeeds.filter(n=>(activeCategory==='All'||n.category===activeCategory)&&[n.title,n.story,n.item_description,n.country,n.profile?.display_name||''].join(' ').toLowerCase().includes(query));$('#storyGrid').innerHTML=items.map(n=>{const name=n.profile?.display_name||'Wishwell member',initial=esc((name.trim()[0]||'W').toUpperCase()),loc=[n.city,n.country].filter(Boolean).join(', ');return '<article class="story-card" data-need-id="'+esc(n.id)+'" tabindex="0" role="link" aria-label="Open request: '+esc(n.title)+'"><div class="story-card-top"><div class="story-initial" aria-hidden="true">'+initial+'</div><div class="story-meta"><span class="story-name">'+esc(name)+'</span><span class="story-location">'+esc(loc)+'</span></div><span class="story-category">'+esc(categoryName(n.category))+'</span></div><div class="story-body"><h3>'+esc(n.title)+'</h3><p>'+esc(n.story.slice(0,170))+(n.story.length>170?'…':'')+'</p><div class="story-need">'+esc(n.item_description)+'</div><div class="story-bottom"><span class="story-status">'+esc(t('statusPublished'))+'</span><strong class="story-amount">'+Number(n.target_amount).toLocaleString(language==='en'?'en-US':language==='ru'?'ru-RU':'be-BY')+' '+esc(n.currency.trim())+'</strong></div></div></article>'}).join('');$('#emptyState').classList.toggle('hidden',items.length>0);$('#emptyState h3').textContent=query||activeCategory!=='All'?t('noResults'):t('emptyTitle');$('#emptyState p').textContent=t('emptyText')}
-async function loadNeeds(){const grid=$('#storyGrid');grid.innerHTML='<div class="loading-state">'+t('loading')+'</div>';const {data,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('status','published').order('created_at',{ascending:false}).limit(60);if(error){grid.innerHTML='';$('#emptyState').classList.remove('hidden');$('#emptyState h3').textContent=t('loadError');$('#emptyState p').textContent=error.message;return}const ids=[...new Set((data||[]).map(n=>n.owner_id))];let profiles={};if(ids.length){const p=await db.from('profiles').select('id,display_name').in('id',ids);if(!p.error)(p.data||[]).forEach(row=>profiles[row.id]=row)}allNeeds=(data||[]).map(n=>({...n,profile:profiles[n.owner_id]}));renderNeeds()}
+function showMainSections(show){
+  document.querySelectorAll('#main > section:not(#needDetailPage)')
+    .forEach(section => section.classList.toggle('hidden', !show));
+  $('#needDetailPage').classList.toggle('hidden', show);
+}
+
+function openNeed(id){
+  if(!id) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('need', id);
+  history.pushState({}, '', url);
+  loadNeedDetail(id);
+}
+
+async function loadNeedDetail(id){
+  showMainSections(false);
+  const content = $('#needDetailContent');
+  content.textContent = language === 'ru'
+    ? 'Загружаем заявку…'
+    : 'Loading request…';
+
+  const {data: need, error} = await db
+    .from('needs')
+    .select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at')
+    .eq('id', id)
+    .eq('status', 'published')
+    .maybeSingle();
+
+  if(error || !need){
+    content.textContent = language === 'ru'
+      ? 'Заявка не найдена или больше не опубликована.'
+      : 'Request not found or no longer published.';
+    return;
+  }
+
+  const {data: profile} = await db
+    .from('profiles')
+    .select('display_name')
+    .eq('id', need.owner_id)
+    .maybeSingle();
+
+  const name = profile?.display_name || 'Wishwell member';
+  const location = [need.city, need.country].filter(Boolean).join(', ');
+  const amount = Number(need.target_amount).toLocaleString(
+    language === 'ru' ? 'ru-RU' : 'en-US'
+  ) + ' ' + need.currency;
+
+  content.innerHTML = `
+    <article class="need-detail-card">
+      <div class="story-category">${esc(categoryName(need.category))}</div>
+      <h1>${esc(need.title)}</h1>
+      <div class="need-detail-meta">
+        <span>${esc(name)}</span>
+        <span>${esc(location)}</span>
+      </div>
+      <div class="need-detail-amount">
+        <small>${language === 'ru' ? 'НЕОБХОДИМАЯ СУММА' : 'TARGET AMOUNT'}</small>
+        <strong>${esc(amount)}</strong>
+      </div>
+      <h2>${language === 'ru' ? 'Что именно необходимо' : 'What is needed'}</h2>
+      <p>${esc(need.item_description)}</p>
+      <h2>${language === 'ru' ? 'История' : 'The story'}</h2>
+      <p class="need-detail-story">${esc(need.story).replace(/\n/g, '<br>')}</p>
+      <div class="need-detail-notice">
+        ${language === 'ru'
+          ? 'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.'
+          : 'Payments are not enabled yet. This page is for viewing the request.'}
+      </div>
+    </article>
+  `;
+}
+
+function syncNeedPage(){
+  const id = new URLSearchParams(window.location.search).get('need');
+  if(id){
+    loadNeedDetail(id);
+  }else{
+    showMainSections(true);
+    $('#needDetailContent').textContent = '';
+  }
+}
+
+$('#storyGrid').addEventListener('click', e => {
+  const card = e.target.closest('[data-need-id]');
+  if(card) openNeed(card.dataset.needId);
+});
+
+$('#storyGrid').addEventListener('keydown', e => {
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('[data-need-id]');
+  if(card){
+    e.preventDefault();
+    openNeed(card.dataset.needId);
+  }
+});
+
+$('#backToNeeds').addEventListener('click', () => {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('need');
+  history.pushState({}, '', url);
+  syncNeedPage();
+});
+
+window.addEventListener('popstate', syncNeedPage);async function loadNeeds(){const grid=$('#storyGrid');grid.innerHTML='<div class="loading-state">'+t('loading')+'</div>';const {data,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('status','published').order('created_at',{ascending:false}).limit(60);if(error){grid.innerHTML='';$('#emptyState').classList.remove('hidden');$('#emptyState h3').textContent=t('loadError');$('#emptyState p').textContent=error.message;return}const ids=[...new Set((data||[]).map(n=>n.owner_id))];let profiles={};if(ids.length){const p=await db.from('profiles').select('id,display_name').in('id',ids);if(!p.error)(p.data||[]).forEach(row=>profiles[row.id]=row)}allNeeds=(data||[]).map(n=>({...n,profile:profiles[n.owner_id]}));renderNeeds()}
 $('#filters').addEventListener('click',e=>{const btn=e.target.closest('[data-category]');if(!btn)return;activeCategory=btn.dataset.category;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));renderNeeds()});$('#searchInput').addEventListener('input',renderNeeds);
 
 $('#wishForm').addEventListener('submit', async e => {
@@ -89,4 +192,14 @@ $('#wishForm').addEventListener('submit', async e => {
   }
 });
 function revealOnScroll(){const els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(el=>el.classList.add('is-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});els.forEach(el=>io.observe(el))}
-(async()=>{applyLanguage(language);revealOnScroll();await refreshSession();await loadNeeds();db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;refreshSession()})})();
+(async()=>{
+  applyLanguage(language);
+  revealOnScroll();
+  await refreshSession();
+  await loadNeeds();
+  syncNeedPage();
+  db.auth.onAuthStateChange((_event,session)=>{
+    currentUser=session?.user||null;
+    refreshSession();
+  });
+})();
