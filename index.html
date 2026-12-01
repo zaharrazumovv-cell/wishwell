@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10130f" />
+  <meta name="description" content="Wishwell connects people with a specific need to people who can make a meaningful difference." />
+  <title>Wishwell — Make a difference, personally.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">A more personal way to make a difference <span>✳</span> Every wish has a story</div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Wishwell home"><span class="brand-mark">w.</span><span> wishwell</span></a>
+    <nav class="desktop-nav"><a href="#discover">Discover stories</a><a href="#how">How it works</a><a href="#impact">Our promise</a></nav>
+    <div class="nav-actions"><button class="text-btn" id="loginBtn">Log in</button><button class="btn btn-dark btn-small" id="startBtn">Share your wish <span>↗</span></button><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> HUMANITY, MADE PERSONAL</div>
+        <h1>One thoughtful act.<br><em>A life changed.</em></h1>
+        <p class="hero-lede">Behind every wish is a person, a story, and a future worth believing in. Find someone you can help — and make that help matter.</p>
+        <div class="hero-actions"><a class="btn btn-accent" href="#discover">Explore real needs <span>↗</span></a><button class="btn btn-outline" id="heroShare">Share your story</button></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><div><strong>Every story deserves to be seen.</strong><small>A community built around meaningful help.</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-photo"><div class="photo-label"><span class="live-dot"></span> A LITTLE HELP, A BIG POSSIBILITY</div><div class="photo-caption"><span>“I just need a chance<br>to keep going.”</span><small>Every wish starts with a human story.</small></div></div>
+        <div class="floating-note"><span class="note-icon">✳</span><div><strong>Help, made tangible.</strong><small>Fund a specific need.<br>See what your kindness does.</small></div></div>
+        <div class="hero-stamp">GIVE<br>WITH<br>MEANING</div>
+      </div>
+    </section>
+    <section class="trust-strip"><div><strong>01</strong><span>People, not payment links</span></div><div><strong>02</strong><span>Specific, transparent needs</span></div><div><strong>03</strong><span>Proof of purchase and impact</span></div><div><strong>04</strong><span>Dignity at every step</span></div></section>
+    <section class="discover section" id="discover">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE PEOPLE BEHIND THE WISHES</div><h2>Meet someone worth<br><em>believing in.</em></h2></div><p>Not just a list of things. Real people sharing what they need to take their next step.</p></div>
+      <div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-category="All">All stories <span id="allCount">06</span></button><button class="filter" data-category="Education">Education</button><button class="filter" data-category="Creative">Creative</button><button class="filter" data-category="Essential">Essentials</button><button class="filter" data-category="Community">Community</button></div><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search stories or needs..." /></label></div>
+      <div class="story-grid" id="storyGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>✳</span><h3>No stories found</h3><p>Try another search or category.</p></div>
+      <div class="center-action"><button class="btn btn-outline" id="loadMore">Explore all stories <span>↓</span></button></div>
+    </section>
+    <section class="manifesto" id="how"><div class="manifesto-image"><div class="manifesto-quote">“The best kind<br>of help is the<br><em>kind that sees you.”</em></div><small>THE WISHWELL IDEA</small></div><div class="manifesto-copy"><div class="eyebrow"><span class="eyebrow-line"></span> MORE THAN A DONATION</div><h2>Make help feel<br><em>human again.</em></h2><p>Wishwell is a place where people share a specific need and the story behind it. Supporters choose the person they connect with and fund a real-world item or service — not an anonymous pot of money.</p><div class="steps"><div class="step"><span>01</span><div><strong>A person shares their wish</strong><small>A story, a clear need, and a transparent cost.</small></div></div><div class="step"><span>02</span><div><strong>You choose who to support</strong><small>Explore stories and decide where your help matters.</small></div></div><div class="step"><span>03</span><div><strong>Help becomes something real</strong><small>Purchase evidence and updates close the loop.</small></div></div></div><button class="btn btn-dark" id="howCta">I have a wish to share <span>↗</span></button></div></section>
+    <section class="impact section" id="impact"><div class="impact-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> OUR PROMISE</div><h2>Trust is not a feature.<br><em>It's the foundation.</em></h2></div><p>Kindness should never require blind faith. We’re building a system where every step is clear, respectful, and accountable.</p></div><div class="promise-grid"><article><span class="promise-icon">◎</span><h3>Verified with care</h3><p>Identity and needs are reviewed before a story can receive support. We protect personal information and never publish sensitive documents.</p></article><article><span class="promise-icon">↗</span><h3>Specific by design</h3><p>Support is tied to a listed item or service, with clear pricing and a record of what was purchased.</p></article><article><span class="promise-icon">◷</span><h3>Follow-through matters</h3><p>Supporters can see status updates and confirmation. No claim of impact without evidence.</p></article><article><span class="promise-icon">♡</span><h3>Dignity first</h3><p>People are more than their circumstances. Stories are shared by choice, with control over what becomes public.</p></article></div></section>
+    <section class="closing"><div class="closing-orbit">✳</div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</div><h2>Someone out there<br>can help you <em>begin.</em></h2><p>Or maybe you're the person who can make that beginning possible.</p><div class="hero-actions"><button class="btn btn-accent" id="closingShare">Share your wish <span>↗</span></button><a class="btn btn-outline light" href="#discover">Find a story to support</a></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">w.</span><span> wishwell</span></a><span>Small acts. Real change.</span><div><a href="#how">How it works</a><a href="#impact">Our promise</a><a href="mailto:hello@wishwell.example">Contact</a></div><small>© 2026 Wishwell. Early access.</small></footer>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-kicker">YOUR STORY MATTERS</div><h2 id="modalTitle">Share your <em>wish.</em></h2><p class="modal-intro">Tell us what would help you move forward. Your wish is saved to Wishwell and sent for moderation. It will not be public until approved. Payments are not enabled.</p><form id="wishForm"><label>Your name<input name="name" required maxlength="60" placeholder="How should we call you?" /></label><label>Country or city<input name="location" required maxlength="80" placeholder="e.g. Warsaw, Poland" /></label><label>What do you need?<select name="category" required><option value="">Choose a category</option><option>Education</option><option>Creative</option><option>Essential</option><option>Community</option></select></label><label>Estimated cost (USD)<input name="amount" type="number" min="1" max="100000" required placeholder="e.g. 450" /></label><label>Your story<textarea name="story" required minlength="30" maxlength="900" rows="4" placeholder="What is happening, why does this matter, and what will this help you do?"></textarea></label><label>What exactly would the support pay for?<input name="item" required maxlength="140" placeholder="e.g. A refurbished laptop for university" /></label><div class="form-note">Please don't include medical records, identity numbers, bank details, or other sensitive documents.</div><button class="btn btn-dark form-submit" type="submit">Save my story <span>↗</span></button></form></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
