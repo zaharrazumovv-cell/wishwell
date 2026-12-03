@@ -45,7 +45,7 @@ export default async function HomePage() {
     <section className="section container discover" id="discover">
       <div className="section-heading"><div><div className="eyebrow"><span /> DISCOVER</div><h2>Support a need.<br /><em>Change what comes next.</em></h2></div><p>Browse published requests and choose a specific item or service to support. Every listing shown here comes from the live Wishwell platform.</p></div>
       {needs.length ? <div className="need-grid">{needs.map((need) => <article className="need-card" key={need.id}>
-        <div className="need-card-top"><span className="avatar">{(need.profile?.display_name || "W").slice(0,1).toUpperCase()}</span><span className="need-owner"><strong>{need.profile?.display_name || "Wishwell member"}</strong><small>{[need.city,need.country].filter(Boolean).join(", ")}</small></span><span className="category">{need.category}</span></div>
+        <div className="need-card-top"><span className="avatar">{(need.profile?.display_name || "W").slice(0,1).toUpperCase()}</span><span className="need-owner"><Link href={`/people/${need.owner_id}`}><strong>{need.profile?.display_name || "Wishwell member"}</strong></Link><small>{[need.city,need.country].filter(Boolean).join(", ")}</small></span><span className="category">{need.category}</span></div>
         <div className="need-card-body"><h3>{need.title}</h3><p>{need.story.length>150 ? need.story.slice(0,150).trim()+"…" : need.story}</p>
           <div className="need-item"><small>SPECIFIC NEED</small><strong>{need.item_description}</strong></div>
           <div className="need-card-footer"><span>Published request</span><strong>{formatAmount(need.target_amount,need.currency)}</strong></div>
