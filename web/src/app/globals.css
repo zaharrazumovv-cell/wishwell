@@ -100,3 +100,7 @@
 .profile-edit-form{margin-top:16px}
 .profile-edit-form textarea{width:100%;min-height:88px;padding:10px 12px;border:1px solid #2a4145;border-radius:8px;background:#091217;color:var(--text);font:inherit;font-size:11px;resize:vertical}
 .profile-edit-form .button{justify-self:start}
+
+.language-switcher{margin:0}
+.language-switcher select{height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#0b141a;color:var(--text);font:700 10px 'Manrope',Arial,sans-serif;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
