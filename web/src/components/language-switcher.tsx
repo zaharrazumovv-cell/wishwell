@@ -1,7 +1,7 @@
 "use client";
 
 import { setLanguage } from "@/app/language/actions";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/messages";
 
 export function LanguageSwitcher({locale,returnTo="/"}:{locale:Locale;returnTo?:string}) {
   return <form action={setLanguage} className="language-switcher">
