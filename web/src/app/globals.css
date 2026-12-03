@@ -32,3 +32,17 @@
 .public-profile p{margin:0;color:var(--muted);font-size:12px}
 .public-profile .profile-bio{margin-top:14px;max-width:650px;line-height:1.8}
 @media(max-width:680px){.dashboard-actions{align-items:flex-end;flex-direction:column}.request-card{padding:25px 18px}.form-row{grid-template-columns:1fr}.public-profile{padding:18px;gap:14px}.public-profile .avatar{width:48px;height:48px;flex:none}}
+
+.need-explorer{margin-top:34px}
+.explorer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:24px}
+.explorer-filters{display:flex;flex-wrap:wrap;gap:8px}
+.explorer-filter{min-height:35px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:24px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.explorer-filter span{min-width:16px;height:16px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:8px}
+.explorer-filter:hover,.explorer-filter.active{border-color:rgba(101,227,209,.42);background:rgba(101,227,209,.08);color:var(--accent)}
+.explorer-search{min-width:220px;display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #3b5555;color:#82bdb4}
+.explorer-search>span{font-size:20px;line-height:1}
+.explorer-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:10px}
+.explorer-search input::placeholder{color:var(--muted-2)}
+.need-explorer .need-grid{margin-top:0}
+.need-owner a:hover{color:var(--accent)}
+@media(max-width:900px){.explorer-toolbar{align-items:flex-start;flex-direction:column}.explorer-search{width:100%;min-width:0}}
