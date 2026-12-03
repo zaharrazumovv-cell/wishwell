@@ -21,7 +21,7 @@
       member:'Wishwell member', verified:'Public requests are reviewed before publication', location:'Location not provided',
       target:'Target cost', openNeed:'View full need', loading:'Loading…', failed:'Could not load this page.',
       pending_review:'Under review', draft:'Draft', published:'Published', rejected:'Not approved',
-      fulfilled:'Fulfilled', archived:'Archived', needCount:'needs', profileNote:'Only published requests are shown publicly.',
+      fulfilled:'Fulfilled', archived:'Archived', needCount:'needs', profileNote:'Only published requests are shown publicly.', requestsOverview:'Request overview', totalRequests:'All requests', publishedCount:'Published', reviewCount:'In review', attentionCount:'Needs attention', reviewNote:'Review note', draftHint:'This draft is visible only to you.', pending_reviewHint:'Your request is being reviewed. It will appear publicly after approval.', publishedHint:'This request is visible in Discover and on your public profile.', rejectedHint:'This request was not approved. Review the note below.', fulfilledHint:'This request has been marked as fulfilled.', archivedHint:'This request is no longer listed publicly.',
       supporterNote:'You can support people and request help with the same account.',
       privacy:'Private account information is not shown on this page.'
     },
@@ -36,7 +36,7 @@
       member:'Участник Wishwell', verified:'Публичные заявки проходят модерацию', location:'Местоположение не указано',
       target:'Ориентировочная стоимость', openNeed:'Открыть заявку', loading:'Загрузка…', failed:'Не удалось загрузить страницу.',
       pending_review:'На проверке', draft:'Черновик', published:'Опубликована', rejected:'Отклонена',
-      fulfilled:'Выполнена', archived:'В архиве', needCount:'заявок', profileNote:'Публично отображаются только одобренные заявки.',
+      fulfilled:'Выполнена', archived:'В архиве', needCount:'заявок', profileNote:'Публично отображаются только одобренные заявки.', requestsOverview:'Состояние заявок', totalRequests:'Всего заявок', publishedCount:'Опубликовано', reviewCount:'На проверке', attentionCount:'Требуют внимания', reviewNote:'Комментарий модерации', draftHint:'Этот черновик виден только вам.', pending_reviewHint:'Заявка проходит проверку. После одобрения она появится публично.', publishedHint:'Заявка доступна в разделе поиска и вашем публичном профиле.', rejectedHint:'Заявка не прошла модерацию. Ознакомьтесь с комментарием ниже.', fulfilledHint:'Заявка отмечена как выполненная.', archivedHint:'Заявка больше не отображается публично.',
       supporterNote:'Один аккаунт может одновременно получать помощь и поддерживать других.',
       privacy:'Личная информация аккаунта не отображается на этой странице.'
     },
@@ -51,7 +51,7 @@
       member:'Удзельнік Wishwell', verified:'Публічныя заяўкі праходзяць мадэрацыю', location:'Месцазнаходжанне не пазначана',
       target:'Арыенціровачны кошт', openNeed:'Адкрыць заяўку', loading:'Загрузка…', failed:'Не ўдалося загрузіць старонку.',
       pending_review:'На праверцы', draft:'Чарнавік', published:'Апублікавана', rejected:'Адхілена',
-      fulfilled:'Выканана', archived:'У архіве', needCount:'заявак', profileNote:'Публічна паказваюцца толькі зацверджаныя заяўкі.',
+      fulfilled:'Выканана', archived:'У архіве', needCount:'заявак', profileNote:'Публічна паказваюцца толькі зацверджаныя заяўкі.', requestsOverview:'Стан заявак', totalRequests:'Усяго заявак', publishedCount:'Апублікавана', reviewCount:'На праверцы', attentionCount:'Патрэбна ўвага', reviewNote:'Каментар мадэрацыі', draftHint:'Гэты чарнавік бачны толькі вам.', pending_reviewHint:'Заяўка праходзіць праверку. Пасля адабрэння яна з’явіцца публічна.', publishedHint:'Заяўка даступная ў пошуку і вашым публічным профілі.', rejectedHint:'Заяўка не прайшла мадэрацыю. Азнаёмцеся з каментарыем ніжэй.', fulfilledHint:'Заяўка пазначана як выкананая.', archivedHint:'Заяўка больш не паказваецца публічна.',
       supporterNote:'Адзін уліковы запіс можа адначасова атрымліваць дапамогу і падтрымліваць іншых.',
       privacy:'Асабістая інфармацыя ўліковага запісу не паказваецца на гэтай старонцы.'
     }
@@ -279,13 +279,16 @@
   }
 
   function statusLabel(status) { return t(status) || status; }
+  function statusHint(status) { return t((status || 'draft') + 'Hint'); }
   function money(amount,currency) {
     return Number(amount || 0).toLocaleString(lang()==='ru'?'ru-RU':lang()==='be'?'be-BY':'en-US')+' '+String(currency || 'USD').trim();
   }
-  function needCard(n, showSave=false) {
+  function needCard(n, showSave=false, ownerView=false) {
     const place = [n.city,n.country].filter(Boolean).join(', ');
+    const statusClass = 'status-' + String(n.status || 'draft').replace(/[^a-z_]/g,'');
     const save = showSave ? '<button type="button" class="need-save-btn product-save-btn" data-save-need="'+esc(n.id)+'" aria-pressed="'+String(savedIds.has(n.id))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg><span data-save-label>'+esc(savedIds.has(n.id)?t('savedNeed'):t('saveNeed'))+'</span></button>' : '';
-    return '<article class="product-need-card"><div class="product-need-top"><span class="product-category">'+esc(n.category)+'</span><span class="product-status">'+esc(statusLabel(n.status))+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.item_description || '')+'</p><div class="product-need-meta"><span>'+esc(place)+'</span><strong>'+esc(money(n.target_amount,n.currency))+'</strong></div><div class="product-need-actions">'+save+'<a class="product-need-link" href="?need='+encodeURIComponent(n.id)+'">'+esc(t('openNeed'))+' →</a></div></article>';
+    const ownerInfo = ownerView ? '<p class="product-status-hint">'+esc(statusHint(n.status))+'</p>'+(n.rejection_reason?'<div class="product-review-note"><strong>'+esc(t('reviewNote'))+'</strong><p>'+esc(n.rejection_reason)+'</p></div>':'') : '';
+    return '<article class="product-need-card '+(ownerView?'is-owner-card':'')+'"><div class="product-need-top"><span class="product-category">'+esc(n.category)+'</span><span class="product-status '+statusClass+'">'+esc(statusLabel(n.status))+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.item_description || '')+'</p>'+ownerInfo+'<div class="product-need-meta"><span>'+esc(place)+'</span><strong>'+esc(money(n.target_amount,n.currency))+'</strong></div><div class="product-need-actions">'+save+'<a class="product-need-link" href="?need='+encodeURIComponent(n.id)+'">'+esc(t('openNeed'))+' →</a></div></article>';
   }
 
   async function renderDashboard() {
@@ -301,7 +304,7 @@
     }
     const [profileResult, needsResult, savedResult] = await Promise.all([
       client.from('profiles').select('display_name,country,bio').eq('id',user.id).maybeSingle(),
-      client.from('needs').select('id,title,item_description,category,country,city,target_amount,currency,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100),
+      client.from('needs').select('id,title,item_description,category,country,city,target_amount,currency,status,rejection_reason,updated_at,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100),
       client.from('saved_needs').select('need_id,created_at').eq('user_id',user.id).order('created_at',{ascending:false})
     ]);
     if (profileResult.error || needsResult.error || savedResult.error) {
@@ -321,8 +324,12 @@
     }
     savedIds = new Set(savedNeedIds);
     const name = profile.display_name || t('member');
+    const publishedTotal = needs.filter(need=>need.status==='published').length;
+    const reviewTotal = needs.filter(need=>need.status==='pending_review').length;
+    const attentionTotal = needs.filter(need=>need.status==='rejected').length;
     root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('dashboard'))+'</div><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('dashboardIntro'))+'</p><button class="btn btn-primary" id="productCreateNeedTop">'+esc(t('createNeed'))+'</button></div>'+
       '<div class="product-profile-panel"><div class="product-avatar">'+esc((name[0]||'W').toUpperCase())+'</div><div><span class="product-muted">'+esc(t('account'))+'</span><strong>'+esc(name)+'</strong><small>'+esc(user.email||'')+'</small></div></div>'+
+      '<section class="product-dashboard-overview" aria-label="'+esc(t('requestsOverview'))+'"><div><span>'+esc(t('totalRequests'))+'</span><strong>'+needs.length+'</strong></div><div><span>'+esc(t('publishedCount'))+'</span><strong>'+publishedTotal+'</strong></div><div><span>'+esc(t('reviewCount'))+'</span><strong>'+reviewTotal+'</strong></div><div><span>'+esc(t('attentionCount'))+'</span><strong>'+attentionTotal+'</strong></div></section>'+
       '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="saved" class="'+(activeTab==='saved'?'active':'')+'">'+esc(t('savedNeeds'))+' <span>'+savedNeeds.length+'</span></button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
       '<div id="productTabContent"></div>';
     $('#productCreateNeedTop')?.addEventListener('click',()=>$('#startBtn')?.click());
@@ -351,7 +358,7 @@
       return;
     }
     target.innerHTML = needs.length
-      ? '<div class="product-need-grid">'+needs.map(needCard).join('')+'</div>'
+      ? '<div class="product-need-grid">'+needs.map(need=>needCard(need,false,true)).join('')+'</div>'
       : '<div class="product-empty"><div class="product-empty-icon">＋</div><h2>'+esc(t('noNeeds'))+'</h2><button class="btn btn-primary" id="productCreateNeed">'+esc(t('createNeed'))+'</button></div>';
     $('#productCreateNeed')?.addEventListener('click',()=>$('#startBtn')?.click());
     updateSaveButtons();
