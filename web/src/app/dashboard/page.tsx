@@ -4,14 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
 import { SaveNeedButton } from "@/components/save-need-button";
 import { updateProfile } from "./actions";
+import { getLocale,t } from "@/lib/i18n";
 
 type DashboardProps={searchParams:Promise<Record<string,string|string[]|undefined>>};
 
 export default async function DashboardPage({searchParams}:DashboardProps) {
-  const params=await searchParams;
-  if(!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    return <main className="container auth-page"><section className="auth-card"><h1>Account setup required</h1><p>Supabase environment variables have not been configured for this deployment.</p></section></main>;
-  }
+  const [params,locale]=await Promise.all([searchParams,getLocale()]);
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return <main className="container auth-page"><section className="auth-card"><h1>Account setup required</h1><p>Supabase environment variables have not been configured for this deployment.</p></section></main>;
   const supabase=await createClient();
   const {data:{user}}=await supabase.auth.getUser();
   if(!user) redirect("/auth");
@@ -27,33 +26,33 @@ export default async function DashboardPage({searchParams}:DashboardProps) {
   const savedRequests=savedIds.map((id)=>savedById.get(id)).filter((need):need is NonNullable<typeof need>=>Boolean(need));
   const submittedNotice=params.submitted==="1";
   const profileResult=typeof params.profile==="string" ? params.profile : null;
-  const profileMessages:Record<string,string>={updated:"Your public profile has been updated.",invalid:"Check the profile fields: name is required, country is limited to 80 characters and bio to 500.",failed:"Your profile could not be saved. Please try again."};
+  const profileMessages:Record<string,string>={updated:t(locale,"profileUpdated"),invalid:t(locale,"profileInvalid"),failed:t(locale,"profileFailed")};
   const count=(status:string)=>requests.filter((need)=>need.status===status).length;
   return <main className="container dashboard-page">
-    <div className="dashboard-heading"><div><div className="eyebrow"><span /> MY WISHWELL</div><h1>Your account</h1><p>Manage your requests and keep track of their review status.</p></div><div className="dashboard-actions"><Link className="button button-primary button-small" href="/needs/new">Create a request ↗</Link><form action={signOut}><button className="button button-ghost" type="submit">Sign out</button></form></div></div>
-    <section className="account-panel"><span className="avatar avatar-large">{(profile?.display_name || "W").slice(0,1).toUpperCase()}</span><div><small>Signed in as</small><strong>{profile?.display_name || "Wishwell member"}</strong><span>{user.email}</span></div><Link className="button button-primary button-small" href="/needs/new">Share a wish ↗</Link></section>
-    {error ? <div className="error-notice">Your requests could not be loaded. Please try again later.</div> : null}
-    {savedError ? <div className="error-notice">Your saved requests could not be loaded.</div> : null}
-    {submittedNotice ? <div className="notice">Your request was submitted for moderation.</div> : null}
+    <div className="dashboard-heading"><div><div className="eyebrow"><span /> {t(locale,"dashboardEyebrow")}</div><h1>{t(locale,"account")}</h1><p>{t(locale,"dashboardIntro")}</p></div><div className="dashboard-actions"><Link className="button button-primary button-small" href="/needs/new">{t(locale,"createRequest")} ↗</Link><form action={signOut}><button className="button button-ghost" type="submit">{t(locale,"signOut")}</button></form></div></div>
+    <section className="account-panel"><span className="avatar avatar-large">{(profile?.display_name || "W").slice(0,1).toUpperCase()}</span><div><small>{t(locale,"signedInAs")}</small><strong>{profile?.display_name || t(locale,"member")}</strong><span>{user.email}</span></div><Link className="button button-primary button-small" href="/needs/new">{t(locale,"shareWish")} ↗</Link></section>
+    {error ? <div className="error-notice">{t(locale,"requestsFailed")}</div> : null}
+    {savedError ? <div className="error-notice">{t(locale,"savedFailed")}</div> : null}
+    {submittedNotice ? <div className="notice">{t(locale,"requestSubmitted")}</div> : null}
     {profileResult && profileMessages[profileResult] ? <div className={profileResult==="updated" ? "notice" : "error-notice"}>{profileMessages[profileResult]}</div> : null}
     <section className="profile-edit-panel">
-      <div className="section-title"><h2>Public profile</h2><span>Visible to visitors</span></div>
-      <p className="profile-edit-intro">Keep your public information clear. Only these profile fields are shown on your public Wishwell page.</p>
+      <div className="section-title"><h2>{t(locale,"publicProfile")}</h2><span>{t(locale,"visibleVisitors")}</span></div>
+      <p className="profile-edit-intro">{t(locale,"profileIntro")}</p>
       <form action={updateProfile} className="request-form profile-edit-form">
         <div className="form-row">
-          <label>Display name<input name="display_name" required minLength={1} maxLength={80} defaultValue={profile?.display_name || ""}/></label>
-          <label>Country<input name="country" maxLength={80} defaultValue={profile?.country || ""}/></label>
+          <label>{t(locale,"displayName")}<input name="display_name" required minLength={1} maxLength={80} defaultValue={profile?.display_name || ""}/></label>
+          <label>{t(locale,"country")}<input name="country" maxLength={80} defaultValue={profile?.country || ""}/></label>
         </div>
-        <label>Short bio<textarea name="bio" rows={3} maxLength={500} defaultValue={profile?.bio || ""} placeholder="A short introduction (optional)"/></label>
-        <button className="button button-primary" type="submit">Save profile</button>
+        <label>{t(locale,"shortBio")}<textarea name="bio" rows={3} maxLength={500} defaultValue={profile?.bio || ""} placeholder={t(locale,"optionalBio")}/></label>
+        <button className="button button-primary" type="submit">{t(locale,"saveProfile")}</button>
       </form>
     </section>
-    <section className="stats-grid" aria-label="Request summary"><article><small>All requests</small><strong>{requests.length}</strong></article><article><small>Published</small><strong>{count("published")}</strong></article><article><small>Under review</small><strong>{count("pending_review")}</strong></article><article><small>Saved requests</small><strong>{savedRequests.length}</strong></article></section>
-    <div className="section-title"><h2>Your requests</h2><span>{requests.length} total</span></div>
-    {requests.length ? <div className="dashboard-list">{requests.map((need)=><article key={need.id}><div><h3>{need.title}</h3><small>{new Date(need.created_at).toLocaleDateString("en-GB")}</small></div><span className={`status status-${need.status}`}>{need.status.replaceAll("_"," ")}</span>{need.status==="published" ? <Link href={`/needs/${need.id}`}>View ↗</Link> : null}</article>)}</div> : <div className="empty-feed"><h3>No requests yet</h3><p>Your submitted requests will appear here.</p><Link className="button button-primary" href="/needs/new">Create your first request</Link></div>}
-    <section className="saved-section"><div className="section-title"><h2>Saved requests</h2><span>{savedRequests.length} saved</span></div>
-      {savedRequests.length ? <div className="saved-list">{savedRequests.map((need)=><article key={need.id}><div><Link href={`/needs/${need.id}`}>{need.title}</Link><small>{[need.city,need.country].filter(Boolean).join(", ")}</small></div><strong>{new Intl.NumberFormat("en-US",{style:"currency",currency:need.currency?.trim() || "USD",maximumFractionDigits:0}).format(Number(need.target_amount))}</strong><SaveNeedButton needId={need.id} isSaved isAuthenticated returnTo="/dashboard"/></article>)}</div> : <div className="empty-feed"><h3>No saved requests yet</h3><p>Save a published request to keep it in your supporter workspace.</p><Link className="button button-ghost" href="/#discover">Explore requests</Link></div>}
+    <section className="stats-grid" aria-label="Request summary"><article><small>{t(locale,"allRequests")}</small><strong>{requests.length}</strong></article><article><small>{t(locale,"published")}</small><strong>{count("published")}</strong></article><article><small>{t(locale,"underReview")}</small><strong>{count("pending_review")}</strong></article><article><small>{t(locale,"savedRequests")}</small><strong>{savedRequests.length}</strong></article></section>
+    <div className="section-title"><h2>{t(locale,"yourRequests")}</h2><span>{requests.length} {t(locale,"total")}</span></div>
+    {requests.length ? <div className="dashboard-list">{requests.map((need)=><article key={need.id}><div><h3>{need.title}</h3><small>{new Date(need.created_at).toLocaleDateString(locale==="ru"?"ru-RU":locale==="be"?"be-BY":"en-GB")}</small></div><span className={`status status-${need.status}`}>{need.status.replaceAll("_"," ")}</span>{need.status==="published" ? <Link href={`/needs/${need.id}`}>{t(locale,"openNeed")} ↗</Link> : null}</article>)}</div> : <div className="empty-feed"><h3>{t(locale,"noRequests")}</h3><p>{t(locale,"yourRequestsAppear")}</p><Link className="button button-primary" href="/needs/new">{t(locale,"createFirst")}</Link></div>}
+    <section className="saved-section"><div className="section-title"><h2>{t(locale,"saved")}</h2><span>{savedRequests.length} {t(locale,"savedCount")}</span></div>
+      {savedRequests.length ? <div className="saved-list">{savedRequests.map((need)=><article key={need.id}><div><Link href={`/needs/${need.id}`}>{need.title}</Link><small>{[need.city,need.country].filter(Boolean).join(", ")}</small></div><strong>{new Intl.NumberFormat(locale==="ru"?"ru-RU":locale==="be"?"be-BY":"en-US",{style:"currency",currency:need.currency?.trim() || "USD",maximumFractionDigits:0}).format(Number(need.target_amount))}</strong><SaveNeedButton needId={need.id} isSaved isAuthenticated returnTo="/dashboard" locale={locale}/></article>)}</div> : <div className="empty-feed"><h3>{t(locale,"noSaved")}</h3><p>{t(locale,"saveToKeep")}</p><Link className="button button-ghost" href="/#discover">{t(locale,"exploreRequests")}</Link></div>}
     </section>
-    <p className="payment-note">Saved requests are bookmarks only. Payment processing is not enabled, and Wishwell does not currently collect or transfer money.</p>
+    <section className="support-history-panel"><div className="section-title"><h2>{t(locale,"supportHistory")}</h2><span>{t(locale,"paymentsOff")}</span></div><div className="empty-feed"><h3>{t(locale,"noSupport")}</h3><p>{t(locale,"bookmarksOnly")}</p></div></section>
   </main>;
 }
