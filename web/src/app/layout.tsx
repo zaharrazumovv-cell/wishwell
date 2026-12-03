@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata,Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: { default: "Wishwell — Small acts. Real change.", template: "%s | Wishwell" },
-  description: "Wishwell connects specific needs with people who can help make the next step possible.",
-  themeColor: "#17352d",
+export const metadata:Metadata={
+  title:{default:"Wishwell — Small acts. Real change.",template:"%s | Wishwell"},
+  description:"Wishwell connects specific needs with people who can help make the next step possible.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const viewport:Viewport={themeColor:"#17352d"};
+
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
   return (
     <html lang="en"><body>
       <div className="announcement"><span className="announcement-dot" /><span>A more direct way to make a difference</span><span className="announcement-divider">/</span><span>Specific needs. Tangible help.</span></div>
