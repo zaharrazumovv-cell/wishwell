@@ -3,8 +3,8 @@
 import { useMemo,useState } from "react";
 import Link from "next/link";
 import type { Need } from "@/lib/types";
-import type { Locale } from "@/lib/i18n";
-import { t } from "@/lib/i18n";
+import type { Locale } from "@/lib/messages";
+import { t } from "@/lib/messages";
 import { SaveNeedButton } from "@/components/save-need-button";
 
 const categories=["All","Education","Creative","Essential","Community"] as const;
