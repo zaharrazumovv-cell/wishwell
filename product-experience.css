@@ -1,0 +1,57 @@
+/* Product experience pages */
+.my-wishwell-link{border:1px solid rgba(181,211,219,.18);background:rgba(255,255,255,.025);color:var(--text);border-radius:9px;padding:10px 13px;font:700 11px/1 var(--font);white-space:nowrap;transition:border-color .2s,background .2s}
+.my-wishwell-link:hover{border-color:var(--accent);background:rgba(101,227,209,.08)}
+.story-person-name{cursor:pointer;transition:color .18s}
+.story-person-name:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.product-page{min-height:68vh;padding:48px 0 100px}
+.product-container{max-width:1040px}
+.product-back{border:0;background:transparent;color:var(--muted);font:600 12px var(--font);padding:8px 0;margin-bottom:32px;cursor:pointer}
+.product-back:hover{color:var(--accent)}
+.product-page-heading{margin:0 0 34px}
+.product-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:12px}
+.product-page-heading h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.055em;margin:0 0 14px}
+.product-page-heading>p{max-width:650px;color:var(--muted);font-size:14px}
+.product-profile-panel{display:flex;align-items:center;gap:15px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);margin-bottom:26px}
+.product-avatar{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:15px;background:rgba(101,227,209,.15);color:var(--accent);font-size:20px;font-weight:800}
+.product-profile-panel>div:last-child{display:grid;gap:3px}
+.product-profile-panel strong{font-size:15px}
+.product-profile-panel small,.product-muted{color:var(--muted);font-size:11px}
+.product-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.product-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:12px 15px;font:700 12px var(--font);cursor:pointer}
+.product-tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+.product-tabs span{opacity:.7;margin-left:4px}
+.product-need-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product-need-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;min-width:0}
+.product-need-top,.product-need-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.product-category,.product-status{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.product-status{color:var(--accent)}
+.product-need-card h3{font-size:19px;line-height:1.25;letter-spacing:-.025em;margin:20px 0 8px}
+.product-need-card>p{color:var(--muted);font-size:12px;margin:0 0 22px}
+.product-need-meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.product-need-meta strong{color:var(--text);font-size:13px}
+.product-need-link{display:inline-flex;align-self:flex-start;margin-top:16px;color:var(--accent);font-size:11px;font-weight:800}
+.product-empty{padding:42px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:rgba(255,255,255,.018)}
+.product-empty h1,.product-empty h2{margin:0 0 10px;letter-spacing:-.035em}
+.product-empty p{max-width:560px;margin:8px auto;color:var(--muted);font-size:13px}
+.product-empty-icon{font-size:28px;color:var(--accent);margin-bottom:12px}
+.product-note,.product-privacy{font-size:11px;color:var(--muted2);margin-top:16px}
+.product-person-heading{display:flex;align-items:center;gap:18px}
+.product-person-heading h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.055em;margin:0}
+.product-person-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.product-avatar-large{width:66px;height:66px;border-radius:20px;font-size:26px}
+.product-person-bio{max-width:700px;color:var(--muted);font-size:14px;margin:22px 0}
+.product-trust-label{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(101,227,209,.22);background:rgba(101,227,209,.07);color:var(--accent);border-radius:30px;padding:7px 11px;font-size:10px;font-weight:700;margin:16px 0 5px}
+.product-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 16px}
+.product-section-title h2{font-size:23px;letter-spacing:-.035em;margin:0}
+.product-section-title span{font-size:11px;color:var(--muted)}
+.product-loading{padding:60px 0;color:var(--muted);text-align:center}
+@media(max-width:620px){
+ .product-page{padding:28px 0 70px}
+ .product-container{width:min(100% - 32px,1040px)}
+ .product-need-grid{grid-template-columns:1fr}
+ .product-profile-panel{padding:15px}
+ .product-tabs button{padding:11px 9px;font-size:10px}
+ .my-wishwell-link{padding:8px 9px;font-size:9px}
+ .product-person-heading{align-items:flex-start}
+ .product-avatar-large{width:54px;height:54px}
+}
