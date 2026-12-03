@@ -110,9 +110,9 @@ async function loadNeedDetail(id) {
   showMainSections(false);
   const content=$('#needDetailContent');
   const copy={
-    ru:{loading:'Загружаем заявку…',notFound:'Заявка не найдена или больше не опубликована.',target:'ЦЕЛЕВАЯ СТОИМОСТЬ',item:'Что именно необходимо',story:'История человека',notice:'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.',published:'Опубликована',share:'Поделиться заявкой',date:'Дата публикации',readMore:'Читать полную историю',readLess:'Свернуть историю'},
-    be:{loading:'Загружаем заяўку…',notFound:'Заяўка не знойдзена або больш не апублікаваная.',target:'МЭТАВЫ КОШТ',item:'Што менавіта неабходна',story:'Гісторыя чалавека',notice:'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.',published:'Апублікавана',share:'Падзяліцца заяўкай',date:'Дата публікацыі',readMore:'Чытаць поўную гісторыю',readLess:'Згарнуць гісторыю'},
-    en:{loading:'Loading request…',notFound:'Request not found or no longer published.',target:'ESTIMATED TARGET COST',item:'What exactly is needed',story:'The person’s story',notice:'Payments are not enabled yet. This page is for viewing the request.',published:'Published',share:'Share request',date:'Publication date',readMore:'Read the full story',readLess:'Show less'}
+    ru:{loading:'Загружаем заявку…',notFound:'Заявка не найдена или больше не опубликована.',target:'ЦЕЛЕВАЯ СТОИМОСТЬ',item:'Что именно необходимо',story:'История человека',notice:'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.',published:'Опубликована',share:'Поделиться заявкой',date:'Дата публикации',readMore:'Читать полную историю',readLess:'Свернуть историю',updates:'Обновления',noUpdates:'Автор пока не публиковал обновлений.'},
+    be:{loading:'Загружаем заяўку…',notFound:'Заяўка не знойдзена або больш не апублікаваная.',target:'МЭТАВЫ КОШТ',item:'Што менавіта неабходна',story:'Гісторыя чалавека',notice:'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.',published:'Апублікавана',share:'Падзяліцца заяўкай',date:'Дата публікацыі',readMore:'Чытаць поўную гісторыю',readLess:'Згарнуць гісторыю',updates:'Абнаўленні',noUpdates:'Аўтар пакуль не публікаваў абнаўленняў.'},
+    en:{loading:'Loading request…',notFound:'Request not found or no longer published.',target:'ESTIMATED TARGET COST',item:'What exactly is needed',story:'The person’s story',notice:'Payments are not enabled yet. This page is for viewing the request.',published:'Published',share:'Share request',date:'Publication date',readMore:'Read the full story',readLess:'Show less',updates:'Progress updates',noUpdates:'No updates have been shared yet.'}
   }[language]||{};
   content.innerHTML='<div class="need-detail-loading">'+esc(copy.loading||'Loading…')+'</div>';
   const {data:need,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('id',id).eq('status','published').maybeSingle();
@@ -121,6 +121,7 @@ async function loadNeedDetail(id) {
     return;
   }
   const {data:profile}=await db.from('profiles').select('display_name').eq('id',need.owner_id).maybeSingle();
+  const {data:publicUpdates, error:updatesError}=await db.from('need_updates').select('id,body,created_at').eq('need_id',need.id).eq('visibility','public').order('created_at',{ascending:false}).limit(20);
   const name=profile?.display_name||'Wishwell member',location=[need.city,need.country].filter(Boolean).join(', ');
   const locale=language==='ru'?'ru-RU':language==='be'?'be-BY':'en-US';
   const amount=Number(need.target_amount).toLocaleString(locale)+' '+need.currency.trim(),date=formatNeedDate(need.created_at);
@@ -136,6 +137,7 @@ async function loadNeedDetail(id) {
     if(boundary>previewLimit-45)preview=preview.slice(0,boundary);
     preview+='…';
   }
+  const updatesMarkup='<section class="need-detail-section need-updates-section"><div class="need-updates-heading"><h2>'+esc(copy.updates||'Progress updates')+'</h2><span>'+((publicUpdates||[]).length)+'</span></div>'+(updatesError?'<p class="need-updates-empty">'+esc(language==='ru'?'Не удалось загрузить обновления.':language==='be'?'Не ўдалося загрузіць абнаўленні.':'Updates could not be loaded.')+'</p>':(publicUpdates||[]).length?'<div class="need-update-list">'+publicUpdates.map(update=>'<article class="need-update-item"><time>'+esc(new Date(update.created_at).toLocaleString(locale,{dateStyle:'medium',timeStyle:'short'}))+'</time><p>'+esc(update.body).replace(/\n/g,'<br>')+'</p></article>').join('')+'</div>':'<p class="need-updates-empty">'+esc(copy.noUpdates||'No updates yet.')+'</p>')+'</section>';
   const storyMarkup='<section class="need-detail-section need-story-section"><h2>'+esc(copy.story||'The story')+'</h2><p class="need-detail-story need-story-preview">'+esc(preview).replace(/\n/g,'<br>')+'</p>'+
     (story.length>previewLimit?'<div class="need-story-full" hidden><p class="need-detail-story">'+esc(story).replace(/\n/g,'<br>')+'</p></div><button type="button" class="need-story-toggle" aria-expanded="false">'+esc(copy.readMore||'Read the full story')+'</button>':'')+'</section>';
   content.innerHTML='<article class="need-detail-card">'+
@@ -147,6 +149,7 @@ async function loadNeedDetail(id) {
     '<section class="need-detail-goal"><div><small>'+esc(copy.target||'TARGET AMOUNT')+'</small><strong>'+esc(amount)+'</strong></div><span>'+esc(costNote)+'</span></section>'+
     '<section class="need-detail-section"><h2>'+esc(copy.item||'What is needed')+'</h2><p class="need-detail-item">'+esc(need.item_description)+'</p></section>'+
     storyMarkup+
+    updatesMarkup+
     '<div class="need-detail-notice"><span aria-hidden="true">i</span><p>'+esc(copy.notice||'Payments are not enabled yet.')+'</p></div></article>';
 }
 

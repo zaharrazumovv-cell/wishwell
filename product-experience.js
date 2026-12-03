@@ -22,7 +22,7 @@
       target:'Target cost', openNeed:'View full need', loading:'Loading…', failed:'Could not load this page.',
       pending_review:'Under review', draft:'Draft', published:'Published', rejected:'Not approved',
       fulfilled:'Fulfilled', archived:'Archived', needCount:'needs', profileNote:'Only published requests are shown publicly.', requestsOverview:'Request overview', totalRequests:'All requests', publishedCount:'Published', reviewCount:'In review', attentionCount:'Needs attention', reviewNote:'Review note', draftHint:'This draft is visible only to you.', pending_reviewHint:'Your request is being reviewed. It will appear publicly after approval.', publishedHint:'This request is visible in Discover and on your public profile.', rejectedHint:'This request was not approved. Review the note below.', fulfilledHint:'This request has been marked as fulfilled.', archivedHint:'This request is no longer listed publicly.',
-      supporterNote:'You can support people and request help with the same account.',
+      supporterNote:'You can support people and request help with the same account.', updatesTab:'Progress updates', updatesIntro:'Share meaningful progress on your published requests. Public updates appear on the request page.', updateNeed:'Request', updateChooseNeed:'Choose a published request', updateVisibility:'Visibility', updatePublic:'Public', updatePrivate:'Private', updatePrivateHint:'Private updates are visible only to you.', updateBody:'What has changed?', updatePlaceholder:'Share a concrete update about the request…', updateSubmit:'Publish update', updateMin:'Write at least 5 characters.', updateFailed:'Could not save the update. Please try again.', updateSaved:'Update saved.', updateHistory:'Your updates', noUpdates:'You have not posted any updates yet.', noPublishedForUpdates:'You need a published request before you can post an update.', updateDate:'Posted',
       privacy:'Private account information is not shown on this page.'
     },
     ru: {
@@ -37,7 +37,7 @@
       target:'Ориентировочная стоимость', openNeed:'Открыть заявку', loading:'Загрузка…', failed:'Не удалось загрузить страницу.',
       pending_review:'На проверке', draft:'Черновик', published:'Опубликована', rejected:'Отклонена',
       fulfilled:'Выполнена', archived:'В архиве', needCount:'заявок', profileNote:'Публично отображаются только одобренные заявки.', requestsOverview:'Состояние заявок', totalRequests:'Всего заявок', publishedCount:'Опубликовано', reviewCount:'На проверке', attentionCount:'Требуют внимания', reviewNote:'Комментарий модерации', draftHint:'Этот черновик виден только вам.', pending_reviewHint:'Заявка проходит проверку. После одобрения она появится публично.', publishedHint:'Заявка доступна в разделе поиска и вашем публичном профиле.', rejectedHint:'Заявка не прошла модерацию. Ознакомьтесь с комментарием ниже.', fulfilledHint:'Заявка отмечена как выполненная.', archivedHint:'Заявка больше не отображается публично.',
-      supporterNote:'Один аккаунт может одновременно получать помощь и поддерживать других.',
+      supporterNote:'Один аккаунт может одновременно получать помощь и поддерживать других.', updatesTab:'Обновления', updatesIntro:'Рассказывайте о ходе решения опубликованных заявок. Публичные обновления появятся на странице заявки.', updateNeed:'Заявка', updateChooseNeed:'Выберите опубликованную заявку', updateVisibility:'Видимость', updatePublic:'Публичное', updatePrivate:'Приватное', updatePrivateHint:'Приватные обновления видны только вам.', updateBody:'Что изменилось?', updatePlaceholder:'Расскажите о конкретном изменении по заявке…', updateSubmit:'Опубликовать обновление', updateMin:'Введите не менее 5 символов.', updateFailed:'Не удалось сохранить обновление. Попробуйте ещё раз.', updateSaved:'Обновление сохранено.', updateHistory:'Ваши обновления', noUpdates:'Вы пока не публиковали обновлений.', noPublishedForUpdates:'Чтобы публиковать обновления, нужна одобренная заявка.', updateDate:'Опубликовано',
       privacy:'Личная информация аккаунта не отображается на этой странице.'
     },
     be: {
@@ -52,7 +52,7 @@
       target:'Арыенціровачны кошт', openNeed:'Адкрыць заяўку', loading:'Загрузка…', failed:'Не ўдалося загрузіць старонку.',
       pending_review:'На праверцы', draft:'Чарнавік', published:'Апублікавана', rejected:'Адхілена',
       fulfilled:'Выканана', archived:'У архіве', needCount:'заявак', profileNote:'Публічна паказваюцца толькі зацверджаныя заяўкі.', requestsOverview:'Стан заявак', totalRequests:'Усяго заявак', publishedCount:'Апублікавана', reviewCount:'На праверцы', attentionCount:'Патрэбна ўвага', reviewNote:'Каментар мадэрацыі', draftHint:'Гэты чарнавік бачны толькі вам.', pending_reviewHint:'Заяўка праходзіць праверку. Пасля адабрэння яна з’явіцца публічна.', publishedHint:'Заяўка даступная ў пошуку і вашым публічным профілі.', rejectedHint:'Заяўка не прайшла мадэрацыю. Азнаёмцеся з каментарыем ніжэй.', fulfilledHint:'Заяўка пазначана як выкананая.', archivedHint:'Заяўка больш не паказваецца публічна.',
-      supporterNote:'Адзін уліковы запіс можа адначасова атрымліваць дапамогу і падтрымліваць іншых.',
+      supporterNote:'Адзін уліковы запіс можа адначасова атрымліваць дапамогу і падтрымліваць іншых.', updatesTab:'Абнаўленні', updatesIntro:'Расказвайце пра ход вырашэння апублікаваных заявак. Публічныя абнаўленні з’явяцца на старонцы заяўкі.', updateNeed:'Заяўка', updateChooseNeed:'Выберыце апублікаваную заяўку', updateVisibility:'Бачнасць', updatePublic:'Публічнае', updatePrivate:'Прыватнае', updatePrivateHint:'Прыватныя абнаўленні бачныя толькі вам.', updateBody:'Што змянілася?', updatePlaceholder:'Раскажыце пра канкрэтныя змены па заяўцы…', updateSubmit:'Апублікаваць абнаўленне', updateMin:'Увядзіце не менш за 5 сімвалаў.', updateFailed:'Не ўдалося захаваць абнаўленне. Паспрабуйце яшчэ раз.', updateSaved:'Абнаўленне захавана.', updateHistory:'Вашы абнаўленні', noUpdates:'Вы пакуль не публікавалі абнаўленняў.', noPublishedForUpdates:'Каб публікаваць абнаўленні, патрэбна зацверджаная заяўка.', updateDate:'Апублікавана',
       privacy:'Асабістая інфармацыя ўліковага запісу не паказваецца на гэтай старонцы.'
     }
   };
@@ -330,7 +330,7 @@
     root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('dashboard'))+'</div><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('dashboardIntro'))+'</p><button class="btn btn-primary" id="productCreateNeedTop">'+esc(t('createNeed'))+'</button></div>'+
       '<div class="product-profile-panel"><div class="product-avatar">'+esc((name[0]||'W').toUpperCase())+'</div><div><span class="product-muted">'+esc(t('account'))+'</span><strong>'+esc(name)+'</strong><small>'+esc(user.email||'')+'</small></div></div>'+
       '<section class="product-dashboard-overview" aria-label="'+esc(t('requestsOverview'))+'"><div><span>'+esc(t('totalRequests'))+'</span><strong>'+needs.length+'</strong></div><div><span>'+esc(t('publishedCount'))+'</span><strong>'+publishedTotal+'</strong></div><div><span>'+esc(t('reviewCount'))+'</span><strong>'+reviewTotal+'</strong></div><div><span>'+esc(t('attentionCount'))+'</span><strong>'+attentionTotal+'</strong></div></section>'+
-      '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="saved" class="'+(activeTab==='saved'?'active':'')+'">'+esc(t('savedNeeds'))+' <span>'+savedNeeds.length+'</span></button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
+      '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="saved" class="'+(activeTab==='saved'?'active':'')+'">'+esc(t('savedNeeds'))+' <span>'+savedNeeds.length+'</span></button><button type="button" data-tab="updates" class="'+(activeTab==='updates'?'active':'')+'">'+esc(t('updatesTab'))+'</button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
       '<div id="productTabContent"></div>';
     $('#productCreateNeedTop')?.addEventListener('click',()=>$('#startBtn')?.click());
     $('#productPageContent').addEventListener('click', e => {
@@ -353,6 +353,7 @@
       updateSaveButtons();
       return;
     }
+    if (activeTab === 'updates') { await renderUpdatesTab(needs,userId); return; }
     if (activeTab === 'support') {
       target.innerHTML = '<div class="product-empty"><div class="product-empty-icon">↗</div><h2>'+esc(t('supportHistory'))+'</h2><p>'+esc(t('noSupport'))+'</p><p class="product-note">'+esc(t('paymentsOff'))+'</p></div>';
       return;
@@ -362,6 +363,45 @@
       : '<div class="product-empty"><div class="product-empty-icon">＋</div><h2>'+esc(t('noNeeds'))+'</h2><button class="btn btn-primary" id="productCreateNeed">'+esc(t('createNeed'))+'</button></div>';
     $('#productCreateNeed')?.addEventListener('click',()=>$('#startBtn')?.click());
     updateSaveButtons();
+  }
+
+
+  async function renderUpdatesTab(needs,userId) {
+    const target = $('#productTabContent');
+    if (!target) return;
+    const publishedNeeds = needs.filter(need=>need.status==='published');
+    const {data:updates,error} = await client.from('need_updates')
+      .select('id,need_id,author_id,body,visibility,created_at')
+      .eq('author_id',userId).order('created_at',{ascending:false}).limit(100);
+    if (!target.isConnected) return;
+    const needNames = new Map(needs.map(need=>[need.id,need.title]));
+    const form = publishedNeeds.length
+      ? '<form class="need-update-form" id="needUpdateForm"><label><span>'+esc(t('updateNeed'))+'</span><select name="needId" required><option value="">'+esc(t('updateChooseNeed'))+'</option>'+publishedNeeds.map(need=>'<option value="'+esc(need.id)+'">'+esc(need.title)+'</option>').join('')+'</select></label><div class="need-update-form-row"><label><span>'+esc(t('updateVisibility'))+'</span><select name="visibility"><option value="public">'+esc(t('updatePublic'))+'</option><option value="private">'+esc(t('updatePrivate'))+'</option></select></label><p class="need-update-private-hint">'+esc(t('updatePrivateHint'))+'</p></div><label><span>'+esc(t('updateBody'))+'</span><textarea name="body" rows="4" minlength="5" maxlength="1200" required placeholder="'+esc(t('updatePlaceholder'))+'"></textarea></label><button class="btn btn-primary" type="submit">'+esc(t('updateSubmit'))+'</button></form>'
+      : '<div class="product-empty"><p>'+esc(t('noPublishedForUpdates'))+'</p></div>';
+    const history = error
+      ? '<p class="product-note">'+esc(t('failed'))+'</p>'
+      : (updates||[]).length
+        ? '<div class="need-update-list">'+updates.map(update=>'<article class="need-update-item"><div class="need-update-item-top"><strong>'+esc(needNames.get(update.need_id)||t('updateNeed'))+'</strong><span class="need-update-visibility '+(update.visibility==='private'?'is-private':'')+'">'+esc(update.visibility==='private'?t('updatePrivate'):t('updatePublic'))+'</span></div><p>'+esc(update.body).replace(/\n/g,'<br>')+'</p><time>'+esc(new Date(update.created_at).toLocaleString(lang()==='ru'?'ru-RU':lang()==='be'?'be-BY':'en-US',{dateStyle:'medium',timeStyle:'short'}))+'</time></article>').join('')+'</div>'
+        : '<div class="product-empty"><p>'+esc(t('noUpdates'))+'</p></div>';
+    target.innerHTML = '<section class="need-updates-dashboard"><p class="product-muted">'+esc(t('updatesIntro'))+'</p>'+form+'</section><div class="product-section-title"><h2>'+esc(t('updateHistory'))+'</h2><span>'+(updates||[]).length+'</span></div>'+history;
+    const updateForm=$('#needUpdateForm');
+    updateForm?.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const submit=updateForm.querySelector('button[type="submit"]');
+      const data=new FormData(updateForm);
+      const needId=String(data.get('needId')||'');
+      const body=String(data.get('body')||'').trim();
+      const visibility=String(data.get('visibility')||'public');
+      if(!needId || body.length<5 || body.length>1200 || !['public','private'].includes(visibility)){
+        toast(t('updateMin')); return;
+      }
+      submit.disabled=true;
+      const {error:insertError}=await client.from('need_updates').insert({need_id:needId,author_id:userId,body,visibility});
+      submit.disabled=false;
+      if(insertError){toast(t('updateFailed'));return;}
+      toast(t('updateSaved'));
+      await renderUpdatesTab(needs,userId);
+    });
   }
 
   async function renderPerson(personId) {
