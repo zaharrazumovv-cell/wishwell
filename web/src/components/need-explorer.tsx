@@ -3,6 +3,7 @@
 import { useMemo,useState } from "react";
 import Link from "next/link";
 import type { Need } from "@/lib/types";
+import { SaveNeedButton } from "@/components/save-need-button";
 
 const categories=["All","Education","Creative","Essential","Community"] as const;
 
@@ -14,9 +15,12 @@ function amount(value:number,currency:string) {
   }
 }
 
-export function NeedExplorer({needs}:{needs:Need[]}) {
+type Props={needs:Need[];savedNeedIds:string[];isAuthenticated:boolean};
+
+export function NeedExplorer({needs,savedNeedIds,isAuthenticated}:Props) {
   const [category,setCategory]=useState<(typeof categories)[number]>("All");
   const [query,setQuery]=useState("");
+  const saved=new Set(savedNeedIds);
   const counts=useMemo(()=>Object.fromEntries(categories.map((item)=>[
     item,item==="All" ? needs.length : needs.filter((need)=>need.category===item).length,
   ])),[needs]);
@@ -43,7 +47,9 @@ export function NeedExplorer({needs}:{needs:Need[]}) {
       <div className="need-card-body"><h3>{need.title}</h3><p>{need.story.length>150 ? need.story.slice(0,150).trim()+"…" : need.story}</p>
         <div className="need-item"><small>SPECIFIC NEED</small><strong>{need.item_description}</strong></div>
         <div className="need-card-footer"><span>Published request</span><strong>{amount(need.target_amount,need.currency)}</strong></div>
-        <Link className="card-link" href={`/needs/${need.id}`}>View request <span>→</span></Link>
+        <div className="need-card-actions"><Link className="card-link" href={`/needs/${need.id}`}>View request <span>→</span></Link>
+          <SaveNeedButton needId={need.id} isSaved={saved.has(need.id)} isAuthenticated={isAuthenticated}/>
+        </div>
       </div></article>)}</div> : <div className="empty-feed"><span className="empty-icon">↗</span><h3>{needs.length ? "No requests match this search" : "No published needs to show yet"}</h3><p>{needs.length ? "Try another category or search phrase." : "New requests will appear here after they pass moderation."}</p></div>}
   </div>;
 }
