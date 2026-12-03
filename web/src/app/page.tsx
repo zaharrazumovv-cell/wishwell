@@ -59,7 +59,7 @@ export default async function HomePage() {
         <Link className="button button-primary" href="/needs/new">Share a wish <span>↗</span></Link>
       </div>
     </div></section>
-    <section className="section container promise" id="promise"><div className="section-heading"><div><div className="eyebrow"><span /> THE STANDARD WE'RE BUILDING TOWARD</div><h2>Trust is built<br /><em>into every step.</em></h2></div><p>We believe a platform for helping people must be clear about what is available today — and what is still being built.</p></div>
+    <section className="section container promise" id="promise"><div className="section-heading"><div><div className="eyebrow"><span /> THE STANDARD WE&apos;RE BUILDING TOWARD</div><h2>Trust is built<br /><em>into every step.</em></h2></div><p>We believe a platform for helping people must be clear about what is available today — and what is still being built.</p></div>
       <div className="promise-grid"><article><span>◇</span><h3>Careful review</h3><p>New requests are submitted for moderation before they can appear publicly.</p></article><article><span>◎</span><h3>Specific costs</h3><p>Each request describes an item or service and its estimated target amount.</p></article><article><span>▤</span><h3>Evidence, not assumptions</h3><p>Purchase confirmation and structured updates are part of the planned experience, not yet active.</p></article><article><span>♡</span><h3>Dignity by default</h3><p>People choose what to share. Sensitive identity, medical, or financial documents should never be public.</p></article></div>
     </section>
   </main>;
