@@ -1989,3 +1989,13 @@ footer{background:#eeeee7}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Remove leftover glass and sheen layers from earlier visual experiments */
+.wish-preview::before,.wish-preview::after,.btn-primary::after{display:none!important;content:none!important;animation:none!important}
+.mobile-nav{background:#f8f7f2;backdrop-filter:none;-webkit-backdrop-filter:none}
+.language-select select,.menu-btn{background:#f8f7f2;border-color:rgba(35,58,45,.15);backdrop-filter:none;-webkit-backdrop-filter:none}
+.filter{background:#fbfaf6;backdrop-filter:none;-webkit-backdrop-filter:none}
+.filter.active{background:#315f45;color:#fff;border-color:#315f45;box-shadow:none}
+.search:focus-within{background:#fff;box-shadow:none}
+.btn-primary{box-shadow:none}
