@@ -1,11 +1,20 @@
-
 # Wishwell
 
 **Small acts. Real change.**
 
 Wishwell is a needs-based sponsorship platform. People share specific needs, and sponsors can support the purchase of a particular item or service.
 
-## Current features
+## Active application and migration
+
+The root of this repository still contains the original GitHub Pages MVP. The new full-stack application is being built in the **web/** directory using Next.js App Router, React, TypeScript, Node.js and Supabase SSR.
+
+- Existing site: root-level index.html, styles.css, app.js, admin.html.
+- New application: web/
+- Existing data/auth: Supabase PostgreSQL and Supabase Auth (preserved; no schema migration is performed by the new app).
+- New deployment target: Vercel with Root Directory set to web.
+- Do not switch production traffic from GitHub Pages until the migration checklist below is complete.
+
+## Current features in the original MVP
 
 - Responsive public website.
 - Supabase email/password authentication.
@@ -18,47 +27,25 @@ Wishwell is a needs-based sponsorship platform. People share specific needs, and
 - Secure moderation through a Supabase RPC function.
 - Moderation audit logs.
 
-## Project structure
+## Migration status
 
-- `index.html` — public website.
-- `styles.css` — visual design and responsive styles.
-- `app.js` — frontend logic and Supabase integration.
-- `admin.html` — administration and moderation interface.
-- `schema.sql` — database schema and security policies.
+The Next.js foundation now includes the public homepage/feed, published request detail pages, Supabase cookie-based SSR clients, email/password sign-in and sign-up, auth callback, sign-out, and a first version of the recipient dashboard.
 
-## Technology
-
-- HTML, CSS and JavaScript.
-- Supabase PostgreSQL database.
-- Supabase Authentication.
-- Supabase Row Level Security.
-- GitHub Pages hosting.
-
-## Moderation workflow
-
-1. A registered user submits a need.
-2. The need receives `pending_review` status.
-3. An administrator reviews the submission.
-4. The administrator can publish or reject it.
-5. Moderation actions are recorded in `audit_logs`.
+Still required before cutover: complete request submission parity, profile editing and public profiles, admin moderation parity, localization, search/filter parity, mobile/accessibility QA, security review, production environment configuration, and Vercel deployment verification.
 
 ## Payments and financial operations
 
-Payments are currently disabled.
-
-The platform does not yet process sponsorships, collect fees, hold funds or distribute payouts. No live payment provider is integrated.
+Payments are currently disabled. The platform does not yet process sponsorships, collect fees, hold funds or distribute payouts. No live payment provider is integrated.
 
 ## Security and privacy
 
-- Public users can access published needs.
-- Users can manage their own profiles and submissions within permitted policies.
-- Administrative actions are protected by database-side authorization.
-- The frontend uses a public Supabase publishable key.
-- Never expose Supabase service-role keys or other secrets in frontend code.
+- Supabase Row Level Security remains the authority for data access.
+- Server-side routes/actions must verify the authenticated user before privileged operations.
+- The frontend uses only the Supabase publishable key.
+- Never expose Supabase service-role keys or other secrets in frontend code or public environment variables.
+- Never place identity, medical or bank documents in public storage.
 
 ## Before launch
-
-The following work remains necessary:
 
 - Integrate a legally suitable payment provider.
 - Implement payment and payout workflows.
