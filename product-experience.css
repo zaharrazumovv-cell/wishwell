@@ -55,3 +55,5 @@
  .product-person-heading{align-items:flex-start}
  .product-avatar-large{width:54px;height:54px}
 }
+
+@media(max-width:760px){.my-wishwell-link{display:none}.mobile-account-link{display:block;width:100%;padding:14px 0;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;color:var(--accent);font:700 12px var(--font);cursor:pointer}}
