@@ -94,3 +94,9 @@
 .saved-list article small{color:var(--muted-2);font-size:9px}
 .saved-list article>strong{color:var(--accent);font-size:12px}
 @media(max-width:680px){.need-card-actions{align-items:flex-start;flex-wrap:wrap}.saved-list article{flex-wrap:wrap}.saved-list article>div{flex-basis:100%}.saved-list article>strong{margin-right:auto}}
+
+.profile-edit-panel{margin:28px 0;padding:22px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.profile-edit-intro{margin:0;color:var(--muted);font-size:10px;line-height:1.7}
+.profile-edit-form{margin-top:16px}
+.profile-edit-form textarea{width:100%;min-height:88px;padding:10px 12px;border:1px solid #2a4145;border-radius:8px;background:#091217;color:var(--text);font:inherit;font-size:11px;resize:vertical}
+.profile-edit-form .button{justify-self:start}
