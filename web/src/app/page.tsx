@@ -59,6 +59,7 @@ export default async function HomePage({searchParams}:HomeProps) {
     <section className="section container discover" id="discover">
       <div className="section-heading"><div><div className="eyebrow"><span /> {t(locale,"discoverEyebrow")}</div><h2>{t(locale,"discoverTitle")}<br /><em>{t(locale,"discoverAccent")}</em></h2></div><p>{t(locale,"discoverText")}</p></div>
       <NeedExplorer needs={needs} savedNeedIds={savedNeedIds} isAuthenticated={isAuthenticated} locale={locale}/>
+      <div className="feed-create-cta"><p>{t(locale,"supporterNote")}</p><Link className="button button-ghost" href="/needs/new">{t(locale,"shareWish")} ↗</Link></div>
     </section>
     <section className="section how-section" id="how"><div className="container how-grid">
       <div className="how-visual"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="how-mark">w</span><small>NEED → ACTION</small></div>
@@ -67,7 +68,7 @@ export default async function HomePage({searchParams}:HomeProps) {
         <Link className="button button-primary" href="/needs/new">{t(locale,"shareWish")} <span>↗</span></Link>
       </div>
     </div></section>
-    <section className="section container promise" id="promise"><div className="section-heading"><div><div className="eyebrow"><span /> {t(locale,"promiseEyebrow")}</div><h2>{t(locale,"promiseTitle")}<br /><em>{t(locale,"promiseAccent")}</em></h2></div><p>{t(locale,"promiseText")}</p></div>
+    <section className="section container promise" id="promise"><span id="impact" className="legacy-anchor" aria-hidden="true" /><div className="section-heading"><div><div className="eyebrow"><span /> {t(locale,"promiseEyebrow")}</div><h2>{t(locale,"promiseTitle")}<br /><em>{t(locale,"promiseAccent")}</em></h2></div><p>{t(locale,"promiseText")}</p></div>
       <div className="promise-grid"><article><span>◇</span><h3>{t(locale,"carefulReview")}</h3><p>{t(locale,"carefulReviewText")}</p></article><article><span>◎</span><h3>{t(locale,"specificCosts")}</h3><p>{t(locale,"specificCostsText")}</p></article><article><span>▤</span><h3>{t(locale,"evidence")}</h3><p>{t(locale,"evidenceText")}</p></article><article><span>♡</span><h3>{t(locale,"dignity")}</h3><p>{t(locale,"dignityText")}</p></article></div>
     </section>
     <section className="section closing-section"><div className="container closing-inner"><div className="eyebrow"><span /> {t(locale,"closingEyebrow")}</div><h2>{t(locale,"closingTitle")}<br /><em>{t(locale,"closingAccent")}</em></h2><p>{t(locale,"closingText")}</p><div className="hero-actions"><Link className="button button-primary" href="/needs/new">{t(locale,"shareWish")} <span>↗</span></Link><Link className="button button-ghost" href="#discover">{t(locale,"explore")}</Link></div></div></section>
