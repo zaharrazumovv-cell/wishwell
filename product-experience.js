@@ -3,7 +3,7 @@
 (() => {
   const SUPABASE_URL = 'https://fyrrjkwkyzpgjeongzjx.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_VdYMwfqPam99TqtHX0VOkQ_W5SuCG1E';
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const client = db;
   const $ = (s, root=document) => root.querySelector(s);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
