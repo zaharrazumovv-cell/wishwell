@@ -134,3 +134,22 @@
  .product-profile-panel,.product-need-card,.product-empty,.product-page-heading,.product-person-heading{animation:none!important;transition:none!important}
  .product-need-card:hover{transform:none}
 }
+
+
+/* Account surfaces — editorial hierarchy and quiet glass */
+.product-profile-panel{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(248,249,243,.8));border:1px solid rgba(255,255,255,.86);border-radius:18px;box-shadow:0 10px 30px rgba(28,48,35,.065),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
+.product-avatar{width:52px;height:52px;border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 12px rgba(49,95,69,.08)}
+.product-tabs{gap:14px}.product-tabs button{padding:13px 16px;transition:color .22s ease,border-color .22s ease,background .22s ease}
+.product-tabs button.active{background:linear-gradient(180deg,rgba(49,95,69,.07),transparent)}
+.product-need-grid{gap:17px}
+.product-need-card{position:relative;overflow:hidden;padding:24px;border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(249,249,243,.86));border:1px solid rgba(32,55,42,.1);box-shadow:0 6px 20px rgba(28,48,35,.045),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);transition:transform .32s cubic-bezier(.2,.72,.24,1),box-shadow .32s ease,border-color .32s ease}
+.product-need-card::before{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;background:linear-gradient(90deg,rgba(49,95,69,.45),transparent)}
+.product-need-card:hover{transform:translateY(-4px);border-color:rgba(49,95,69,.25);box-shadow:0 16px 34px rgba(28,48,35,.09),inset 0 1px 0 #fff}
+.product-need-card h3{font-size:20px;letter-spacing:-.035em}.product-need-card>p{line-height:1.8}
+.product-empty{border-radius:18px;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 #fff}
+.product-empty-icon{width:44px;height:44px;display:grid;place-items:center;margin:0 auto 15px;border:1px solid rgba(49,95,69,.14);border-radius:14px;background:linear-gradient(145deg,#edf2e9,#e1e9dd);font-size:20px}
+.product-page-heading h1,.product-person-heading h1{letter-spacing:-.06em}
+.product-page-heading>p,.product-person-bio{line-height:1.85}
+.product-trust-label{border-radius:999px}
+@media(max-width:620px){.product-profile-panel{border-radius:15px}.product-need-card{padding:20px;border-radius:15px}.product-tabs{gap:4px}.product-tabs button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.product-need-card,.product-profile-panel{transition:none!important}.product-need-card:hover{transform:none}}
