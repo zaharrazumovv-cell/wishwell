@@ -33,7 +33,7 @@ The Next.js application now includes the public homepage/feed with category filt
 
 Completed on 2026-12-03: read-only audit of live RLS policies, table/column grants and privileged functions; applied least-privilege grants and restricted trigger-function execution; verified anonymous and authenticated published-feed reads and confirmed clients cannot update status or reviewer fields. Supabase still reports leaked-password protection disabled; the authenticated-only moderation RPC remains an intentional SECURITY DEFINER function with an internal admin check.
 
-Still required before cutover: profile editing, verified support history, request updates and evidence, full RU/BE localization, complete moderation and account-management parity, mobile/accessibility QA, remaining security hardening, production environment configuration, and Vercel deployment verification.
+Still required before cutover: verified support history, request updates and evidence, full RU/BE localization, complete moderation and account-management parity, mobile/accessibility QA, remaining security hardening, production environment configuration, and Vercel deployment verification.
 
 ## Payments and financial operations
 
