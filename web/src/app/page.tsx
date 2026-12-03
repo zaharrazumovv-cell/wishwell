@@ -28,7 +28,7 @@ export default async function HomePage() {
       <div className="hero-copy"><div className="eyebrow"><span /> HELP, MADE TANGIBLE</div>
         <h1>Big changes start<br /><em>with one real thing.</em></h1>
         <p className="hero-lede">Sometimes the thing between someone and their next step is surprisingly concrete: a laptop, a tool, a repair. Wishwell helps make that need visible — and easier to meet.</p>
-        <div className="hero-actions"><Link className="button button-primary" href="#discover">Explore needs <span>↗</span></Link><Link className="button button-ghost" href="/auth?mode=signup">Share your story</Link></div>
+        <div className="hero-actions"><Link className="button button-primary" href="#discover">Explore needs <span>↗</span></Link><Link className="button button-ghost" href="/needs/new">Share your story</Link></div>
         <div className="hero-footnote"><span className="status-dot" /> Specific needs. Practical help. A visible purpose.</div>
         <div className="hero-metrics"><strong>{needs.length}</strong><span>published needs to explore</span><i /><small>Payments are not live yet</small></div>
       </div>
@@ -56,7 +56,7 @@ export default async function HomePage() {
       <div className="how-visual"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="how-mark">w</span><small>NEED → ACTION</small></div>
       <div className="how-copy"><div className="eyebrow"><span /> HOW WISHWELL WORKS</div><h2>From a clear need<br />to <em>real-world help.</em></h2><p>The idea is simple: make it easier to understand what someone needs, what it costs, and whether the support reached its purpose.</p>
         <ol className="steps"><li><b>01</b><span><strong>Someone shares a need</strong><small>A personal story, a specific item or service, and an estimated cost.</small></span></li><li><b>02</b><span><strong>A supporter chooses to help</strong><small>People can discover published needs and decide what they want to support.</small></span></li><li><b>03</b><span><strong>The outcome can be documented</strong><small>The intended model includes updates and purchase evidence. Payment processing is not live yet.</small></span></li></ol>
-        <Link className="button button-primary" href="/auth?mode=signup">Share a wish <span>↗</span></Link>
+        <Link className="button button-primary" href="/needs/new">Share a wish <span>↗</span></Link>
       </div>
     </div></section>
     <section className="section container promise" id="promise"><div className="section-heading"><div><div className="eyebrow"><span /> THE STANDARD WE'RE BUILDING TOWARD</div><h2>Trust is built<br /><em>into every step.</em></h2></div><p>We believe a platform for helping people must be clear about what is available today — and what is still being built.</p></div>
