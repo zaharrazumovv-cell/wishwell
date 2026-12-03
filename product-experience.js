@@ -87,10 +87,12 @@
       const url = new URL(location.href);
       url.searchParams.delete('person');
       url.searchParams.delete('dashboard');
+      url.searchParams.delete('page');
       history.pushState({}, '', url);
       renderRoute();
     });
 
+    document.addEventListener('click', handlePageNavigation);
     document.addEventListener('click', handlePersonClick, true);
     const grid = $('#storyGrid');
     if (grid) new MutationObserver(addPersonLinks).observe(grid, {childList:true,subtree:true});
@@ -134,6 +136,7 @@
     const url = new URL(location.href);
     url.searchParams.delete('need');
     url.searchParams.delete('dashboard');
+    url.searchParams.delete('page');
     url.searchParams.set('person', data.owner_id);
     history.pushState({}, '', url);
     renderRoute();
@@ -145,6 +148,7 @@
       const url = new URL(location.href);
       url.searchParams.delete('need');
       url.searchParams.delete('person');
+      url.searchParams.delete('page');
       url.searchParams.set('dashboard','1');
       history.pushState({}, '', url);
       renderRoute();
@@ -152,11 +156,67 @@
   }
 
   function showPage() {
-    document.querySelectorAll('#main > section').forEach(section => {
-      section.classList.toggle('hidden', section.id !== 'productPage');
+    document.querySelectorAll('#main > *').forEach(element => {
+      element.classList.toggle('hidden', element.id !== 'productPage');
     });
     $('#productPage').classList.remove('hidden');
+    updateActiveNav('');
     window.scrollTo(0,0);
+  }
+
+  const pageSections = {
+    home: ['home','principles-band','discover','how','impact','closing'],
+    discover: ['discover'],
+    how: ['how'],
+    impact: ['impact']
+  };
+
+  function updateActiveNav(page) {
+    document.querySelectorAll('[data-page-link]').forEach(link => {
+      if (link.dataset.page) {
+        if (link.dataset.page === page) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function showSectionPage(page) {
+    const route = pageSections[page] ? page : 'home';
+    const visible = pageSections[route];
+    document.querySelectorAll('#main > *').forEach(element => {
+      const isPrinciples = element.classList.contains('principles-band');
+      const shouldShow = element.id !== 'productPage' &&
+        (visible.includes(element.id) || (isPrinciples && visible.includes('principles-band')));
+      element.classList.toggle('hidden', !shouldShow);
+      if (shouldShow && element.id !== 'needDetailPage') {
+        element.classList.remove('route-page-enter');
+        void element.offsetWidth;
+        element.classList.add('route-page-enter');
+      }
+    });
+    updateActiveNav(route);
+    const titles = {
+      home: 'Wishwell — Small acts. Real change.',
+      discover: 'Discover needs — Wishwell',
+      how: 'How Wishwell works — Wishwell',
+      impact: 'Our promise — Wishwell'
+    };
+    document.title = titles[route];
+    window.scrollTo(0,0);
+  }
+
+  function handlePageNavigation(event) {
+    const link = event.target.closest('a[data-page-link]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const page = pageSections[link.dataset.page] ? link.dataset.page : 'home';
+    const url = new URL(location.href);
+    ['need','dashboard','person','page'].forEach(key => url.searchParams.delete(key));
+    if (page !== 'home') url.searchParams.set('page',page);
+    history.pushState({},'',url);
+    $('#mobileNav')?.classList.add('hidden');
+    $('#menuBtn')?.setAttribute('aria-expanded','false');
+    renderRoute();
   }
 
   function statusLabel(status) { return t(status) || status; }
@@ -245,12 +305,11 @@
     const params = new URLSearchParams(location.search);
     if (params.has('dashboard')) renderDashboard();
     else if (params.has('person')) renderPerson(params.get('person'));
-    else if (params.has('need')) { $('#productPage').classList.add('hidden'); }
-    else {
+    else if (params.has('need')) {
       $('#productPage').classList.add('hidden');
-      document.querySelectorAll('#main > section').forEach(section => {
-        if (section.id !== 'needDetailPage' && section.id !== 'productPage') section.classList.remove('hidden');
-      });
+      updateActiveNav('');
+    } else {
+      showSectionPage(params.get('page') || 'home');
     }
   }
 

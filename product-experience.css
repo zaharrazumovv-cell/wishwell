@@ -57,3 +57,28 @@
 }
 
 @media(max-width:760px){.my-wishwell-link{display:none}.mobile-account-link{display:block;width:100%;padding:14px 0;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;color:var(--accent);font:700 12px var(--font);cursor:pointer}}
+
+
+/* Route transitions and clear active-page navigation */
+.desktop-nav a[aria-current="page"],
+.footer-links a[aria-current="page"] {
+  color: var(--accent);
+}
+.desktop-nav a[aria-current="page"]::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 1px;
+  margin-top: 5px;
+  background: var(--accent);
+}
+.route-page-enter {
+  animation: wishwell-route-enter .48s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes wishwell-route-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-page-enter { animation: none; }
+}
