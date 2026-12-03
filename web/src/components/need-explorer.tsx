@@ -48,7 +48,7 @@ export function NeedExplorer({needs,savedNeedIds,isAuthenticated,locale}:Props) 
         <div className="need-item"><small>{t(locale,"specificNeed").toUpperCase()}</small><strong>{need.item_description}</strong></div>
         <div className="need-card-footer"><span>{t(locale,"published")}</span><strong>{amount(need.target_amount,need.currency,locale)}</strong></div>
         <div className="need-card-actions"><Link className="card-link" href={`/needs/${need.id}`}>{t(locale,"openNeed")} <span>→</span></Link>
-          <SaveNeedButton needId={need.id} isSaved={saved.has(need.id)} isAuthenticated={isAuthenticated}/>
+          <SaveNeedButton needId={need.id} isSaved={saved.has(need.id)} isAuthenticated={isAuthenticated} locale={locale}/>
         </div>
       </div></article>)}</div> : <div className="empty-feed"><span className="empty-icon">↗</span><h3>{needs.length ? t(locale,"emptySearch") : t(locale,"emptyFeed")}</h3><p>{t(locale,"tryAnother")}</p></div>}
   </div>;
