@@ -184,6 +184,7 @@ document.addEventListener('click',e=>{
 
 $('#storyGrid').addEventListener('keydown', e => {
   if(e.key !== 'Enter' && e.key !== ' ') return;
+  if(e.target.closest('button,a,input,select,textarea,[data-open-person]')) return;
   const card = e.target.closest('[data-need-id]');
   if(card){
     e.preventDefault();
