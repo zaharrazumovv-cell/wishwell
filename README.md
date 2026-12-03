@@ -29,7 +29,7 @@ The root of this repository still contains the original GitHub Pages MVP. The ne
 
 ## Migration status
 
-The Next.js application now includes the public homepage/feed with category filters and search, published request detail pages, public person profiles, Supabase cookie-based SSR clients, email/password sign-in and sign-up, auth callback, sign-out, request submission into the existing moderation queue, a recipient dashboard, and a first admin moderation workspace using the existing secure RPC.
+The Next.js application now includes the public homepage/feed with category filters and search, published request detail pages, public person profiles, Supabase cookie-based SSR clients, email/password sign-in and sign-up, auth callback, sign-out, request submission into the existing moderation queue, a recipient dashboard, a first admin moderation workspace using the existing secure RPC, and supporter saved requests with owner-scoped RLS.
 
 Completed on 2026-12-03: read-only audit of live RLS policies, table/column grants and privileged functions; applied least-privilege grants and restricted trigger-function execution; verified anonymous and authenticated published-feed reads and confirmed clients cannot update status or reviewer fields. Supabase still reports leaked-password protection disabled; the authenticated-only moderation RPC remains an intentional SECURITY DEFINER function with an internal admin check.
 
