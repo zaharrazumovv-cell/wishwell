@@ -383,7 +383,7 @@
     const progressCards=publishedNeeds.length
       ? '<div class="fundraising-progress-grid">'+publishedNeeds.map(need=>{
           const row=progressMap.get(need.id),raised=Number(row?.amount_reported||0),goal=Number(need.target_amount||0),percent=goal>0?Math.min(100,raised/goal*100):0;
-          return '<article class="fundraising-progress-card"><div class="fundraising-progress-card-head"><strong>'+esc(need.title)+'</strong><span>'+esc(formatMoney(raised,need.currency))+' / '+esc(formatMoney(goal,need.currency))+'</span></div><div class="fundraising-progress-track" role="progressbar" aria-label="'+esc(t('progressTitle'))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(percent)+'"><span style="width:'+percent.toFixed(2)+'%"></span></div><div class="fundraising-progress-card-foot"><small>'+esc(t('progressReported'))+'</small><small>'+Math.round(percent)+'%</small></div></article>';
+          return '<article class="fundraising-progress-card"><div class="fundraising-progress-card-head"><strong>'+esc(need.title)+'</strong><span>'+esc(formatMoney(raised,need.currency))+' / '+esc(formatMoney(goal,need.currency))+'</span></div><div class="fundraising-progress-track" role="progressbar" aria-label="'+esc(t('progressTitle'))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(percent)+'"><span style="width:'+percent.toFixed(2)+'%"></span></div><div class="fundraising-progress-card-foot"><small>'+esc(row?t('progressReported'):t('progressEmpty'))+'</small><small>'+Math.round(percent)+'%</small></div></article>';
         }).join('')+'</div>'
       : '<div class="product-empty"><p>'+esc(t('noPublishedForUpdates'))+'</p></div>';
     const progressForm=publishedNeeds.length

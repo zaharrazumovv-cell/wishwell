@@ -218,3 +218,40 @@
 .need-updates-empty{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
 .need-story-section+.need-updates-section{margin-top:30px}
 @media(max-width:600px){.need-update-form{padding:16px}.need-update-form-row{grid-template-columns:1fr;gap:8px}.need-update-private-hint{margin:0}}
+
+/* Fundraising progress — quiet, consistent with the Wishwell glass system */
+.fundraising-progress-panel{margin:0 0 28px;padding:24px;border:1px solid rgba(37,66,54,.13);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(244,243,237,.46));box-shadow:0 12px 32px rgba(28,48,36,.045);backdrop-filter:blur(16px)}
+.fundraising-progress-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.fundraising-progress-intro p{max-width:620px;margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.fundraising-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 18px}
+.fundraising-progress-card{min-width:0;padding:15px 16px;border:1px solid rgba(37,66,54,.1);border-radius:14px;background:rgba(255,255,255,.48)}
+.fundraising-progress-card-head,.fundraising-progress-card-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.fundraising-progress-card-head strong{min-width:0;color:var(--text);font-size:12px;line-height:1.45}
+.fundraising-progress-card-head span{flex:none;color:var(--text);font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.fundraising-progress-track{height:7px;overflow:hidden;border-radius:20px;background:rgba(37,66,54,.1)}
+.fundraising-progress-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#477a5b,#7ca58a);transition:width .35s ease}
+.fundraising-progress-card .fundraising-progress-track{margin:13px 0 9px}
+.fundraising-progress-card-foot small{color:var(--muted);font-size:10px}
+.fundraising-progress-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.65fr) auto;align-items:end;gap:12px;padding-top:16px;border-top:1px solid rgba(37,66,54,.1)}
+.fundraising-progress-form label{display:grid;gap:7px;min-width:0}
+.fundraising-progress-form label>span{color:var(--text);font-size:11px;font-weight:700}
+.fundraising-progress-form select,.fundraising-progress-form input{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid rgba(37,66,54,.16);border-radius:10px;background:rgba(255,255,255,.78);color:var(--text);font:inherit;font-size:12px}
+.fundraising-progress-form button{height:42px;white-space:nowrap}
+.product-trust-label{display:inline-flex;align-items:center;width:fit-content;padding:7px 10px;border:1px solid rgba(49,95,69,.13);border-radius:999px;background:rgba(49,95,69,.055);color:var(--muted);font-size:10px;line-height:1.35;letter-spacing:.01em}
+.need-fundraising-card{padding:19px 20px;border:1px solid rgba(37,66,54,.13);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+.need-fundraising-amount{display:flex;justify-content:space-between;gap:16px;margin-bottom:17px}
+.need-fundraising-amount>div{display:grid;gap:6px;min-width:0}
+.need-fundraising-amount small{color:var(--muted2);font-size:9px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase}
+.need-fundraising-amount strong{color:var(--text);font-size:clamp(18px,3vw,25px);font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.need-fundraising-amount>div:last-child{text-align:right}
+.need-fundraising-footer{display:flex;justify-content:space-between;gap:12px;margin-top:9px}
+.need-fundraising-footer span{color:var(--accent);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.need-fundraising-footer small{color:var(--muted2);font-size:10px}
+@media(max-width:680px){
+ .fundraising-progress-panel{padding:17px;border-radius:16px}
+ .fundraising-progress-grid{grid-template-columns:1fr}
+ .fundraising-progress-form{grid-template-columns:1fr}
+ .fundraising-progress-form button{width:100%}
+ .need-fundraising-amount{gap:10px}
+ .need-fundraising-amount strong{font-size:18px}
+}
