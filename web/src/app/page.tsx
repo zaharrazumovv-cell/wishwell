@@ -3,27 +3,34 @@ import { createClient } from "@/lib/supabase/server";
 import type { Need } from "@/lib/types";
 import { NeedExplorer } from "@/components/need-explorer";
 
-async function getPublishedNeeds(): Promise<Need[]> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return [];
+async function getHomeData():Promise<{needs:Need[];savedNeedIds:string[];isAuthenticated:boolean}> {
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return {needs:[],savedNeedIds:[],isAuthenticated:false};
   try {
-    const supabase = await createClient();
-    const { data, error } = await supabase.from("needs")
-      .select("id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at")
-      .eq("status","published").order("created_at",{ascending:false}).limit(60);
-    if (error || !data?.length) return [];
-    const ids = [...new Set(data.map((need) => need.owner_id))];
-    const { data: profiles } = await supabase.from("profiles").select("id,display_name").in("id",ids);
-    const profileById = new Map((profiles ?? []).map((profile) => [profile.id,profile]));
-    return data.map((need) => ({...need,profile:profileById.get(need.owner_id) ?? null})) as Need[];
-  } catch { return []; }
-}
-
-function formatAmount(amount: number,currency: string) {
-  return new Intl.NumberFormat("en-US",{style:"currency",currency:currency.trim() || "USD",maximumFractionDigits:0}).format(Number(amount));
+    const supabase=await createClient();
+    const [{data:{user}},{data,error}]=await Promise.all([
+      supabase.auth.getUser(),
+      supabase.from("needs").select("id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at").eq("status","published").order("created_at",{ascending:false}).limit(60),
+    ]);
+    if(error) return {needs:[],savedNeedIds:[],isAuthenticated:Boolean(user)};
+    const rows=data ?? [];
+    const ids=[...new Set(rows.map((need)=>need.owner_id))];
+    const [{data:profiles},{data:savedRows}]=await Promise.all([
+      ids.length ? supabase.from("profiles").select("id,display_name").in("id",ids) : Promise.resolve({data:[]}),
+      user ? supabase.from("saved_needs").select("need_id").eq("user_id",user.id) : Promise.resolve({data:[]}),
+    ]);
+    const profileById=new Map((profiles ?? []).map((profile)=>[profile.id,profile]));
+    return {
+      needs:rows.map((need)=>({...need,profile:profileById.get(need.owner_id) ?? null})) as Need[],
+      savedNeedIds:(savedRows ?? []).map((row)=>row.need_id),
+      isAuthenticated:Boolean(user),
+    };
+  } catch {
+    return {needs:[],savedNeedIds:[],isAuthenticated:false};
+  }
 }
 
 export default async function HomePage() {
-  const needs = await getPublishedNeeds();
+  const {needs,savedNeedIds,isAuthenticated}=await getHomeData();
   return <main>
     <section className="hero"><div className="container hero-grid">
       <div className="hero-copy"><div className="eyebrow"><span /> HELP, MADE TANGIBLE</div>
@@ -45,12 +52,12 @@ export default async function HomePage() {
     <section className="principles"><div className="container principles-grid"><p><b>01</b>A clearly defined need</p><p><b>02</b>A transparent target cost</p><p><b>03</b>A record of what was bought</p></div></section>
     <section className="section container discover" id="discover">
       <div className="section-heading"><div><div className="eyebrow"><span /> DISCOVER</div><h2>Support a need.<br /><em>Change what comes next.</em></h2></div><p>Browse published requests and choose a specific item or service to support. Every listing shown here comes from the live Wishwell platform.</p></div>
-      <NeedExplorer needs={needs} />
+      <NeedExplorer needs={needs} savedNeedIds={savedNeedIds} isAuthenticated={isAuthenticated}/>
     </section>
     <section className="section how-section" id="how"><div className="container how-grid">
       <div className="how-visual"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="how-mark">w</span><small>NEED → ACTION</small></div>
       <div className="how-copy"><div className="eyebrow"><span /> HOW WISHWELL WORKS</div><h2>From a clear need<br />to <em>real-world help.</em></h2><p>The idea is simple: make it easier to understand what someone needs, what it costs, and whether the support reached its purpose.</p>
-        <ol className="steps"><li><b>01</b><span><strong>Someone shares a need</strong><small>A personal story, a specific item or service, and an estimated cost.</small></span></li><li><b>02</b><span><strong>A supporter chooses to help</strong><small>People can discover published needs and decide what they want to support.</small></span></li><li><b>03</b><span><strong>The outcome can be documented</strong><small>The intended model includes updates and purchase evidence. Payment processing is not live yet.</small></span></li></ol>
+        <ol className="steps"><li><b>01</b><span><strong>Someone shares a need</strong><small>A personal story, a specific item or service, and an estimated cost.</small></span></li><li><b>02</b><span><strong>A supporter chooses to help</strong><small>People can discover published needs, save the ones that matter, and decide how to support them.</small></span></li><li><b>03</b><span><strong>The outcome can be documented</strong><small>The intended model includes updates and purchase evidence. Payment processing is not live yet.</small></span></li></ol>
         <Link className="button button-primary" href="/needs/new">Share a wish <span>↗</span></Link>
       </div>
     </div></section>
