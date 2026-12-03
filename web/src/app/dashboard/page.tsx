@@ -55,5 +55,6 @@ export default async function DashboardPage({searchParams}:DashboardProps) {
       {savedRequests.length ? <div className="saved-list">{savedRequests.map((need)=><article key={need.id}><div><Link href={`/needs/${need.id}`}>{need.title}</Link><small>{[need.city,need.country].filter(Boolean).join(", ")}</small></div><strong>{new Intl.NumberFormat(locale==="ru"?"ru-RU":locale==="be"?"be-BY":"en-US",{style:"currency",currency:need.currency?.trim() || "USD",maximumFractionDigits:0}).format(Number(need.target_amount))}</strong><SaveNeedButton needId={need.id} isSaved isAuthenticated returnTo="/dashboard" locale={locale}/></article>)}</div> : <div className="empty-feed"><h3>{t(locale,"noSaved")}</h3><p>{t(locale,"saveToKeep")}</p><Link className="button button-ghost" href="/#discover">{t(locale,"exploreRequests")}</Link></div>}
     </section>
     <section className="support-history-panel"><div className="section-title"><h2>{t(locale,"supportHistory")}</h2><span>{t(locale,"paymentsOff")}</span></div><div className="empty-feed"><h3>{t(locale,"noSupport")}</h3><p>{t(locale,"bookmarksOnly")}</p></div></section>
+    <p className="supporter-note">{t(locale,"supporterNote")}</p>
   </main>;
 }
