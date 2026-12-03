@@ -386,7 +386,7 @@
           return '<article class="fundraising-progress-card"><div class="fundraising-progress-card-head"><strong>'+esc(need.title)+'</strong><span>'+esc(formatMoney(raised,need.currency))+' / '+esc(formatMoney(goal,need.currency))+'</span></div><div class="fundraising-progress-track" role="progressbar" aria-label="'+esc(t('progressTitle'))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(percent)+'"><span style="width:'+percent.toFixed(2)+'%"></span></div><div class="fundraising-progress-card-foot"><small>'+esc(row?t('progressReported'):t('progressEmpty'))+'</small><small>'+Math.round(percent)+'%</small></div></article>';
         }).join('')+'</div>'
       : '<div class="product-empty"><p>'+esc(t('noPublishedForUpdates'))+'</p></div>';
-    const progressForm=publishedNeeds.length
+    const progressForm=publishedNeeds.length && !progressError
       ? '<form class="fundraising-progress-form" id="fundraisingProgressForm"><label><span>'+esc(t('updateNeed'))+'</span><select name="needId" required><option value="">'+esc(t('progressChoose'))+'</option>'+publishedNeeds.map(need=>'<option value="'+esc(need.id)+'">'+esc(need.title)+'</option>').join('')+'</select></label><label><span>'+esc(t('progressAmount'))+'</span><input name="amount" type="number" min="0" max="999999999999" step="0.01" inputmode="decimal" required placeholder="0.00"></label><button class="btn btn-primary" type="submit">'+esc(t('progressSave'))+'</button></form>'
       : '';
     const form = publishedNeeds.length
@@ -409,9 +409,12 @@
         toast(t('progressFailed'));return;
       }
       submit.disabled=true;
-      const {error:saveError}=await client.from('need_fundraising_progress').upsert({need_id:needId,owner_id:userId,amount_reported:amount,updated_at:new Date().toISOString()},{onConflict:'need_id'});
+      const existingProgress=progressMap.get(needId);
+      const saveResult=existingProgress
+        ? await client.from('need_fundraising_progress').update({amount_reported:amount,updated_at:new Date().toISOString()}).eq('need_id',needId).eq('owner_id',userId)
+        : await client.from('need_fundraising_progress').insert({need_id:needId,owner_id:userId,amount_reported:amount});
       submit.disabled=false;
-      if(saveError){toast(t('progressFailed'));return;}
+      if(saveResult.error){toast(t('progressFailed'));return;}
       toast(t('progressSaved'));
       await renderUpdatesTab(needs,userId);
     });
