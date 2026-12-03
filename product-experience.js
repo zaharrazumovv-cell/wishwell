@@ -145,7 +145,7 @@
     const { data: userData } = await client.auth.getUser();
     const user = userData?.user;
     if (!user) {
-      window.toast?.(t('saveLogin'));
+      toast(t('saveLogin'));
       $('#loginBtn')?.click();
       return;
     }
@@ -159,11 +159,11 @@
     button.disabled = false;
     delete button.dataset.busy;
     if (result.error) {
-      window.toast?.(t('saveFailed'));
+      toast(t('saveFailed'));
       return;
     }
     await refreshSavedIds();
-    window.toast?.(wasSaved ? t('removedSuccess') : t('savedSuccess'));
+    toast(wasSaved ? t('removedSuccess') : t('savedSuccess'));
     if (new URLSearchParams(location.search).has('dashboard')) renderDashboard();
   }
 
@@ -333,7 +333,7 @@
       $('#productPageContent').querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===tab));
       renderDashboardTab(needs,user.id,savedNeeds);
     });
-    renderDashboardTab(needs,user.id);
+    renderDashboardTab(needs,user.id,savedNeeds);
   }
 
   async function renderDashboardTab(needs,userId,savedNeeds=[]) {
