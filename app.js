@@ -225,7 +225,7 @@ if (name.length < 1 || name.length > 60) {
 }
 
 if (item.length < 5 || item.length > 240) {
-  toast('Item description must contain 5–140 characters.');
+  toast('Item description must contain 5–240 characters.');
   return;
 }
 
