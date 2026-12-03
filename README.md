@@ -29,9 +29,9 @@ The root of this repository still contains the original GitHub Pages MVP. The ne
 
 ## Migration status
 
-The Next.js foundation now includes the public homepage/feed, published request detail pages, Supabase cookie-based SSR clients, email/password sign-in and sign-up, auth callback, sign-out, and a first version of the recipient dashboard.
+The Next.js application now includes the public homepage/feed with category filters and search, published request detail pages, public person profiles, Supabase cookie-based SSR clients, email/password sign-in and sign-up, auth callback, sign-out, request submission into the existing moderation queue, a recipient dashboard, and a first admin moderation workspace using the existing secure RPC.
 
-Still required before cutover: complete request submission parity, profile editing and public profiles, admin moderation parity, localization, search/filter parity, mobile/accessibility QA, security review, production environment configuration, and Vercel deployment verification.
+Still required before cutover: profile editing, sponsor-side saved requests and verified support history, request updates and evidence, full RU/BE localization, complete moderation and account-management parity, mobile/accessibility QA, security review, production environment configuration, and Vercel deployment verification.
 
 ## Payments and financial operations
 
