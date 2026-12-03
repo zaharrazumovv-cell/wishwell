@@ -169,7 +169,7 @@
 .product-save-btn{flex-shrink:0}
 .product-need-actions .product-need-link{margin:0}
 .product-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.product-tabs button{border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-muted);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
-.product-tabs button.active{border-color:rgba(49,95,69,.15);background:rgba(49,95,69,.07);color:var(--green)}
+.product-tabs button{border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.product-tabs button.active{border-color:rgba(49,95,69,.15);background:rgba(49,95,69,.07);color:var(--accent)}
 .product-tabs button span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding-inline:5px;border-radius:999px;background:rgba(49,95,69,.08);font-size:10px}
 @media(max-width:620px){.story-card-actions{gap:7px}.need-save-btn{min-height:30px;padding:5px 8px;font-size:9px}.product-need-actions{align-items:flex-start;flex-direction:column}.product-tabs{gap:4px}.product-tabs button{padding:10px 12px}}
