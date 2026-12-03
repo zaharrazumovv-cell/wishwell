@@ -82,3 +82,31 @@
 @media (prefers-reduced-motion: reduce) {
   .route-page-enter { animation: none; }
 }
+
+
+/* Wishwell account and profile surfaces — aligned with the core design system */
+.my-wishwell-link{background:var(--surface);border-color:var(--line);color:var(--ink);border-radius:7px;box-shadow:none}
+.my-wishwell-link:hover{background:var(--green-soft);border-color:#cbd9c9}
+.product-page{color:var(--ink)}
+.product-back{color:var(--muted)}
+.product-back:hover{color:var(--green)}
+.product-page-heading h1,.product-person-heading h1{color:var(--ink);font-weight:650;letter-spacing:-.045em}
+.product-page-heading>p,.product-person-heading p,.product-person-bio{color:var(--muted)}
+.product-eyebrow{color:var(--green)}
+.product-profile-panel,.product-need-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:none}
+.product-avatar{background:var(--green-soft);color:var(--green);border-radius:10px}
+.product-profile-panel strong,.product-need-card h3,.product-section-title h2{color:var(--ink)}
+.product-profile-panel small,.product-muted,.product-need-card>p,.product-need-meta{color:var(--muted)}
+.product-tabs{border-color:var(--line)}
+.product-tabs button{color:var(--muted)}
+.product-tabs button.active{color:var(--green);border-bottom-color:var(--green)}
+.product-status,.product-need-meta strong{color:var(--green)}
+.product-need-meta{border-color:var(--line)}
+.product-need-link{color:var(--green)}
+.product-empty{background:var(--surface);border-color:var(--line);border-radius:13px}
+.product-empty h1,.product-empty h2{color:var(--ink)}
+.product-empty p,.product-note,.product-privacy{color:var(--muted)}
+.product-empty-icon,.product-trust-label{color:var(--green)}
+.product-trust-label{background:var(--green-soft);border-color:#d6e1d4;border-radius:7px}
+.product-section-title span{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.route-page-enter{animation:none!important}}
