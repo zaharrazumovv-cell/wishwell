@@ -70,6 +70,13 @@
     button.textContent = t('dashboard');
     button.addEventListener('click', openDashboard);
     $('#loginBtn').after(button);
+    const mobileLink = document.createElement('button');
+    mobileLink.id = 'mobileMyWishwell';
+    mobileLink.type = 'button';
+    mobileLink.className = 'mobile-account-link';
+    mobileLink.textContent = t('dashboard');
+    mobileLink.addEventListener('click', () => { $('#mobileNav')?.classList.add('hidden'); $('#menuBtn')?.setAttribute('aria-expanded','false'); openDashboard(); });
+    $('#mobileNav')?.append(mobileLink);
 
     const page = document.createElement('section');
     page.id = 'productPage';
