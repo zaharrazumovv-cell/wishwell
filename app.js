@@ -110,9 +110,9 @@ async function loadNeedDetail(id) {
   showMainSections(false);
   const content=$('#needDetailContent');
   const copy={
-    ru:{loading:'Загружаем заявку…',notFound:'Заявка не найдена или больше не опубликована.',target:'ЦЕЛЕВАЯ СТОИМОСТЬ',item:'Что именно необходимо',story:'История человека',notice:'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.',published:'Опубликована',share:'Поделиться заявкой',date:'Дата публикации'},
-    be:{loading:'Загружаем заяўку…',notFound:'Заяўка не знойдзена або больш не апублікаваная.',target:'МЭТАВЫ КОШТ',item:'Што менавіта неабходна',story:'Гісторыя чалавека',notice:'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.',published:'Апублікавана',share:'Падзяліцца заяўкай',date:'Дата публікацыі'},
-    en:{loading:'Loading request…',notFound:'Request not found or no longer published.',target:'ESTIMATED TARGET COST',item:'What exactly is needed',story:'The person’s story',notice:'Payments are not enabled yet. This page is for viewing the request.',published:'Published',share:'Share request',date:'Publication date'}
+    ru:{loading:'Загружаем заявку…',notFound:'Заявка не найдена или больше не опубликована.',target:'ЦЕЛЕВАЯ СТОИМОСТЬ',item:'Что именно необходимо',story:'История человека',notice:'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.',published:'Опубликована',share:'Поделиться заявкой',date:'Дата публикации',readMore:'Читать полную историю',readLess:'Свернуть историю'},
+    be:{loading:'Загружаем заяўку…',notFound:'Заяўка не знойдзена або больш не апублікаваная.',target:'МЭТАВЫ КОШТ',item:'Што менавіта неабходна',story:'Гісторыя чалавека',notice:'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.',published:'Апублікавана',share:'Падзяліцца заяўкай',date:'Дата публікацыі',readMore:'Чытаць поўную гісторыю',readLess:'Згарнуць гісторыю'},
+    en:{loading:'Loading request…',notFound:'Request not found or no longer published.',target:'ESTIMATED TARGET COST',item:'What exactly is needed',story:'The person’s story',notice:'Payments are not enabled yet. This page is for viewing the request.',published:'Published',share:'Share request',date:'Publication date',readMore:'Read the full story',readLess:'Show less'}
   }[language]||{};
   content.innerHTML='<div class="need-detail-loading">'+esc(copy.loading||'Loading…')+'</div>';
   const {data:need,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('id',id).eq('status','published').maybeSingle();
@@ -127,6 +127,17 @@ async function loadNeedDetail(id) {
   const authorLabel=language==='ru'?'Автор заявки':language==='be'?'Аўтар заяўкі':'Request author';
   const locationLabel=language==='ru'?'Местоположение':language==='be'?'Месцазнаходжанне':'Location';
   const costNote=language==='ru'?'Стоимость указана автором заявки':language==='be'?'Кошт пазначаны аўтарам заяўкі':'Cost estimate provided by the author';
+  const story=String(need.story||'').trim();
+  const previewLimit=260;
+  let preview=story;
+  if(story.length>previewLimit){
+    preview=story.slice(0,previewLimit);
+    const boundary=preview.lastIndexOf(' ');
+    if(boundary>previewLimit-45)preview=preview.slice(0,boundary);
+    preview+='…';
+  }
+  const storyMarkup='<section class="need-detail-section need-story-section"><h2>'+esc(copy.story||'The story')+'</h2><p class="need-detail-story need-story-preview">'+esc(preview).replace(/\n/g,'<br>')+'</p>'+
+    (story.length>previewLimit?'<div class="need-story-full" hidden><p class="need-detail-story">'+esc(story).replace(/\n/g,'<br>')+'</p></div><button type="button" class="need-story-toggle" aria-expanded="false">'+esc(copy.readMore||'Read the full story')+'</button>':'')+'</section>';
   content.innerHTML='<article class="need-detail-card">'+
     '<div class="need-detail-heading"><div><span class="story-category">'+esc(categoryName(need.category))+'</span><span class="need-detail-published"><i></i>'+esc(copy.published||'Published')+'</span></div><button type="button" class="need-detail-share" data-share-need="'+esc(need.id)+'"><span aria-hidden="true">↗</span>'+esc(copy.share||'Share request')+'</button></div>'+
     '<h1>'+esc(need.title)+'</h1>'+
@@ -135,7 +146,7 @@ async function loadNeedDetail(id) {
     (date?'<span class="need-detail-date"><small>'+esc(copy.date||'Publication date')+'</small><strong>'+esc(date)+'</strong></span>':'')+'</div>'+
     '<section class="need-detail-goal"><div><small>'+esc(copy.target||'TARGET AMOUNT')+'</small><strong>'+esc(amount)+'</strong></div><span>'+esc(costNote)+'</span></section>'+
     '<section class="need-detail-section"><h2>'+esc(copy.item||'What is needed')+'</h2><p class="need-detail-item">'+esc(need.item_description)+'</p></section>'+
-    '<section class="need-detail-section"><h2>'+esc(copy.story||'The story')+'</h2><p class="need-detail-story">'+esc(need.story).replace(/\n/g,'<br>')+'</p></section>'+
+    storyMarkup+
     '<div class="need-detail-notice"><span aria-hidden="true">i</span><p>'+esc(copy.notice||'Payments are not enabled yet.')+'</p></div></article>';
 }
 
@@ -158,7 +169,17 @@ $('#storyGrid').addEventListener('click', e => {
 });
 document.addEventListener('click',e=>{
   const share=e.target.closest('#needDetailContent [data-share-need]');
-  if(share){e.preventDefault();shareNeedLink(share.dataset.shareNeed,$('#needDetailContent h1')?.textContent||'Wishwell');}
+  if(share){e.preventDefault();shareNeedLink(share.dataset.shareNeed,$('#needDetailContent h1')?.textContent||'Wishwell');return;}
+  const toggle=e.target.closest('#needDetailContent .need-story-toggle');
+  if(toggle){
+    const full=toggle.previousElementSibling;
+    const expanded=toggle.getAttribute('aria-expanded')==='true';
+    toggle.setAttribute('aria-expanded',String(!expanded));
+    full.hidden=expanded;
+    toggle.textContent=expanded
+      ? (language==='ru'?'Читать полную историю':language==='be'?'Чытаць поўную гісторыю':'Read the full story')
+      : (language==='ru'?'Свернуть историю':language==='be'?'Згарнуць гісторыю':'Show less');
+  }
 });
 
 $('#storyGrid').addEventListener('keydown', e => {
