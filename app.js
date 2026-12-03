@@ -59,7 +59,38 @@ async function refreshSession(){const {data}=await db.auth.getSession();currentU
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const categoryName=c=>t(({Education:'categoryEducation',Creative:'categoryCreative',Essential:'categoryEssential',Community:'categoryCommunity'})[c]||c);
 function updateLiveSignals(){const count=allNeeds.length;const total=$('#publishedNeedCount');if(total)total.textContent=count.toLocaleString(language==='ru'?'ru-RU':language==='be'?'be-BY':'en-US');document.querySelectorAll('[data-count-for]').forEach(node=>{const key=node.dataset.countFor;const value=key==='All'?count:allNeeds.filter(n=>n.category===key).length;node.textContent=String(value)});document.querySelectorAll('.filter[data-category]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.category===activeCategory)))}
-function renderNeeds(){updateLiveSignals();const query=$('#searchInput').value.trim().toLowerCase(),items=allNeeds.filter(n=>(activeCategory==='All'||n.category===activeCategory)&&[n.title,n.story,n.item_description,n.city,n.country,n.profile?.display_name||''].join(' ').toLowerCase().includes(query));$('#storyGrid').innerHTML=items.map((n,index)=>{const name=n.profile?.display_name||'Wishwell member',initial=esc((name.trim()[0]||'W').toUpperCase()),loc=[n.city,n.country].filter(Boolean).join(', ');return '<article class="story-card" style="--card-index:'+index+'" data-need-id="'+esc(n.id)+'" tabindex="0" role="link" aria-label="Open request: '+esc(n.title)+'"><div class="story-card-top"><div class="story-initial" aria-hidden="true">'+initial+'</div><div class="story-meta"><span class="story-name">'+esc(name)+'</span><span class="story-location">'+esc(loc)+'</span></div><span class="story-category">'+esc(categoryName(n.category))+'</span></div><div class="story-body"><h3>'+esc(n.title)+'</h3><p>'+esc(n.story.slice(0,170))+(n.story.length>170?'…':'')+'</p><div class="story-need">'+esc(n.item_description)+'</div><div class="story-bottom"><span class="story-status">'+esc(t('statusPublished'))+'</span><strong class="story-amount">'+Number(n.target_amount).toLocaleString(language==='en'?'en-US':language==='ru'?'ru-RU':'be-BY')+' '+esc(n.currency.trim())+'</strong></div></div></article>'}).join('');$('#emptyState').classList.toggle('hidden',items.length>0);$('#emptyState h3').textContent=query||activeCategory!=='All'?t('noResults'):t('emptyTitle');$('#emptyState p').textContent=t('emptyText')}
+function formatNeedDate(value){
+  if(!value)return '';
+  const date=new Date(value);if(Number.isNaN(date.getTime()))return '';
+  return new Intl.DateTimeFormat(language==='ru'?'ru-RU':language==='be'?'be-BY':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(date);
+}
+function shareNeedLink(id,title){
+  const url=new URL(window.location.href);
+  ['page','dashboard','person'].forEach(key=>url.searchParams.delete(key));
+  url.searchParams.set('need',id);
+  const copied=language==='ru'?'Ссылка на заявку скопирована':language==='be'?'Спасылка на заяўку скапіявана':'Request link copied';
+  const failed=language==='ru'?'Не удалось скопировать ссылку':language==='be'?'Не атрымалася скапіяваць спасылку':'Could not copy the link';
+  if(navigator.share){navigator.share({title:title||'Wishwell',text:title||'Wishwell request',url:url.toString()}).catch(()=>{});}
+  else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url.toString()).then(()=>toast(copied)).catch(()=>toast(failed));}
+  else toast(url.toString());
+}
+function renderNeeds(){
+  updateLiveSignals();
+  const query=$('#searchInput').value.trim().toLowerCase();
+  const items=allNeeds.filter(n=>(activeCategory==='All'||n.category===activeCategory)&&[n.title,n.story,n.item_description,n.city,n.country,n.profile?.display_name||''].join(' ').toLowerCase().includes(query));
+  const labels=language==='ru'?{view:'Открыть заявку',share:'Поделиться',published:'Опубликована',goal:'Цель заявки'}:language==='be'?{view:'Адкрыць заяўку',share:'Падзяліцца',published:'Апублікавана',goal:'Мэта заяўкі'}:{view:'View request',share:'Share',published:'Published',goal:'Requested support'};
+  $('#storyGrid').innerHTML=items.map((n,index)=>{
+    const name=n.profile?.display_name||'Wishwell member',initial=esc((name.trim()[0]||'W').toUpperCase()),loc=[n.city,n.country].filter(Boolean).join(', ');
+    const date=formatNeedDate(n.created_at),amount=Number(n.target_amount).toLocaleString(language==='en'?'en-US':language==='ru'?'ru-RU':'be-BY')+' '+esc(n.currency.trim());
+    return '<article class="story-card" style="--card-index:'+index+'" data-need-id="'+esc(n.id)+'" tabindex="0" role="link" aria-label="Open request: '+esc(n.title)+'">'+
+      '<div class="story-card-top"><div class="story-initial" aria-hidden="true">'+initial+'</div><div class="story-meta"><span class="story-name">'+esc(name)+'</span><span class="story-location">'+esc(loc)+'</span></div><span class="story-category">'+esc(categoryName(n.category))+'</span></div>'+
+      '<div class="story-body"><div class="story-card-date">'+(date?'<span>'+esc(date)+'</span>':'')+'<span class="story-status">'+esc(labels.published)+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.story.slice(0,170))+(n.story.length>170?'…':'')+'</p><div class="story-need"><span class="story-need-label">'+esc(labels.goal)+'</span>'+esc(n.item_description)+'</div>'+
+      '<div class="story-bottom"><strong class="story-amount">'+amount+'</strong><div class="story-card-actions"><button type="button" class="story-share-btn" data-share-need="'+esc(n.id)+'" aria-label="'+esc(labels.share)+'">'+esc(labels.share)+'</button><span class="story-open-link">'+esc(labels.view)+' <span aria-hidden="true">↗</span></span></div></div></div></article>';
+  }).join('');
+  $('#emptyState').classList.toggle('hidden',items.length>0);
+  $('#emptyState h3').textContent=query||activeCategory!=='All'?t('noResults'):t('emptyTitle');
+  $('#emptyState p').textContent=t('emptyText');
+}
 function showMainSections(show){
   document.querySelectorAll('#main > section:not(#needDetailPage):not(#productPage)')
     .forEach(section => section.classList.toggle('hidden', !show));
@@ -77,90 +108,35 @@ function openNeed(id){
 
 async function loadNeedDetail(id) {
   showMainSections(false);
-
-  const content = $('#needDetailContent');
-
-  const text = {
-    ru: {
-      loading: 'Загружаем заявку…',
-      notFound: 'Заявка не найдена или больше не опубликована.',
-      target: 'НЕОБХОДИМАЯ СУММА',
-      item: 'Что именно необходимо',
-      story: 'История',
-      notice: 'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.'
-    },
-    be: {
-      loading: 'Загружаем заяўку…',
-      notFound: 'Заяўка не знойдзена або больш не апублікаваная.',
-      target: 'НЕАБХОДНАЯ СУМА',
-      item: 'Што менавіта неабходна',
-      story: 'Гісторыя',
-      notice: 'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.'
-    },
-    en: {
-      loading: 'Loading request…',
-      notFound: 'Request not found or no longer published.',
-      target: 'TARGET AMOUNT',
-      item: 'What is needed',
-      story: 'The story',
-      notice: 'Payments are not enabled yet. This page is for viewing the request.'
-    }
-  }[language] || {
-    loading: 'Loading request…',
-    notFound: 'Request not found or no longer published.',
-    target: 'TARGET AMOUNT',
-    item: 'What is needed',
-    story: 'The story',
-    notice: 'Payments are not enabled yet.'
-  };
-
-  content.textContent = text.loading;
-
-  const { data: need, error } = await db
-    .from('needs')
-    .select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at')
-    .eq('id', id)
-    .eq('status', 'published')
-    .maybeSingle();
-
-  if (error || !need) {
-    content.textContent = text.notFound;
+  const content=$('#needDetailContent');
+  const copy={
+    ru:{loading:'Загружаем заявку…',notFound:'Заявка не найдена или больше не опубликована.',target:'ЦЕЛЕВАЯ СТОИМОСТЬ',item:'Что именно необходимо',story:'История человека',notice:'Платежи пока не подключены. Эта страница предназначена для ознакомления с заявкой.',published:'Опубликована',share:'Поделиться заявкой',date:'Дата публикации'},
+    be:{loading:'Загружаем заяўку…',notFound:'Заяўка не знойдзена або больш не апублікаваная.',target:'МЭТАВЫ КОШТ',item:'Што менавіта неабходна',story:'Гісторыя чалавека',notice:'Плацяжы пакуль не падключаныя. Гэтая старонка прызначана для азнаямлення з заяўкай.',published:'Апублікавана',share:'Падзяліцца заяўкай',date:'Дата публікацыі'},
+    en:{loading:'Loading request…',notFound:'Request not found or no longer published.',target:'ESTIMATED TARGET COST',item:'What exactly is needed',story:'The person’s story',notice:'Payments are not enabled yet. This page is for viewing the request.',published:'Published',share:'Share request',date:'Publication date'}
+  }[language]||{};
+  content.innerHTML='<div class="need-detail-loading">'+esc(copy.loading||'Loading…')+'</div>';
+  const {data:need,error}=await db.from('needs').select('id,owner_id,title,story,item_description,category,country,city,target_amount,currency,created_at').eq('id',id).eq('status','published').maybeSingle();
+  if(error||!need){
+    content.innerHTML='<div class="need-detail-error"><span aria-hidden="true">↗</span><h2>'+esc(copy.notFound||'Request not found.')+'</h2><p>'+esc(language==='ru'?'Возможно, автор снял её с публикации.':language==='be'?'Магчыма, аўтар зняў яе з публікацыі.':'The author may have unpublished it.')+'</p></div>';
     return;
   }
-
-  const { data: profile } = await db
-    .from('profiles')
-    .select('display_name')
-    .eq('id', need.owner_id)
-    .maybeSingle();
-
-  const name = profile?.display_name || 'Wishwell member';
-  const location = [need.city, need.country].filter(Boolean).join(', ');
-  const amount = Number(need.target_amount).toLocaleString(
-    language === 'ru' ? 'ru-RU' : language === 'be' ? 'be-BY' : 'en-US'
-  ) + ' ' + need.currency;
-
-  content.innerHTML = `
-    <article class="need-detail-card">
-      <div class="story-category">${esc(categoryName(need.category))}</div>
-      <h1>${esc(need.title)}</h1>
-      <div class="need-detail-meta">
-        <span>${esc(name)}</span>
-        <span>${esc(location)}</span>
-      </div>
-      <div class="need-detail-amount">
-        <small>${text.target}</small>
-        <strong>${esc(amount)}</strong>
-      </div>
-      <h2>${text.item}</h2>
-      <p>${esc(need.item_description)}</p>
-      <h2>${text.story}</h2>
-      <p class="need-detail-story">${esc(need.story).replace(/\n/g, '<br>')}</p>
-      <div class="need-detail-notice">
-        ${text.notice}
-      </div>
-    </article>
-  `;
+  const {data:profile}=await db.from('profiles').select('display_name').eq('id',need.owner_id).maybeSingle();
+  const name=profile?.display_name||'Wishwell member',location=[need.city,need.country].filter(Boolean).join(', ');
+  const locale=language==='ru'?'ru-RU':language==='be'?'be-BY':'en-US';
+  const amount=Number(need.target_amount).toLocaleString(locale)+' '+need.currency.trim(),date=formatNeedDate(need.created_at);
+  const authorLabel=language==='ru'?'Автор заявки':language==='be'?'Аўтар заяўкі':'Request author';
+  const locationLabel=language==='ru'?'Местоположение':language==='be'?'Месцазнаходжанне':'Location';
+  const costNote=language==='ru'?'Стоимость указана автором заявки':language==='be'?'Кошт пазначаны аўтарам заяўкі':'Cost estimate provided by the author';
+  content.innerHTML='<article class="need-detail-card">'+
+    '<div class="need-detail-heading"><div><span class="story-category">'+esc(categoryName(need.category))+'</span><span class="need-detail-published"><i></i>'+esc(copy.published||'Published')+'</span></div><button type="button" class="need-detail-share" data-share-need="'+esc(need.id)+'"><span aria-hidden="true">↗</span>'+esc(copy.share||'Share request')+'</button></div>'+
+    '<h1>'+esc(need.title)+'</h1>'+
+    '<div class="need-detail-meta"><button type="button" class="need-detail-author" data-open-person="1" data-need-id="'+esc(need.id)+'"><span class="need-detail-avatar">'+esc((name.trim()[0]||'W').toUpperCase())+'</span><span><small>'+esc(authorLabel)+'</small><strong>'+esc(name)+'</strong></span></button>'+
+    (location?'<span class="need-detail-location"><small>'+esc(locationLabel)+'</small><strong>'+esc(location)+'</strong></span>':'')+
+    (date?'<span class="need-detail-date"><small>'+esc(copy.date||'Publication date')+'</small><strong>'+esc(date)+'</strong></span>':'')+'</div>'+
+    '<section class="need-detail-goal"><div><small>'+esc(copy.target||'TARGET AMOUNT')+'</small><strong>'+esc(amount)+'</strong></div><span>'+esc(costNote)+'</span></section>'+
+    '<section class="need-detail-section"><h2>'+esc(copy.item||'What is needed')+'</h2><p class="need-detail-item">'+esc(need.item_description)+'</p></section>'+
+    '<section class="need-detail-section"><h2>'+esc(copy.story||'The story')+'</h2><p class="need-detail-story">'+esc(need.story).replace(/\n/g,'<br>')+'</p></section>'+
+    '<div class="need-detail-notice"><span aria-hidden="true">i</span><p>'+esc(copy.notice||'Payments are not enabled yet.')+'</p></div></article>';
 }
 
 
@@ -175,8 +151,14 @@ function syncNeedPage(){
 }
 
 $('#storyGrid').addEventListener('click', e => {
-  const card = e.target.closest('[data-need-id]');
-  if(card) openNeed(card.dataset.needId);
+  const share=e.target.closest('[data-share-need]');
+  if(share){e.preventDefault();e.stopPropagation();const need=allNeeds.find(item=>item.id===share.dataset.shareNeed);shareNeedLink(share.dataset.shareNeed,need?.title);return;}
+  const card=e.target.closest('[data-need-id]');
+  if(card)openNeed(card.dataset.needId);
+});
+document.addEventListener('click',e=>{
+  const share=e.target.closest('#needDetailContent [data-share-need]');
+  if(share){e.preventDefault();shareNeedLink(share.dataset.shareNeed,$('#needDetailContent h1')?.textContent||'Wishwell');}
 });
 
 $('#storyGrid').addEventListener('keydown', e => {
