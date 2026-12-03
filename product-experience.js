@@ -14,7 +14,7 @@
       dashboard:'My Wishwell', back:'Back to discover', dashboardTitle:'Your Wishwell space',
       dashboardIntro:'Manage your needs and keep track of the support you give.',
       myNeeds:'My needs', supportHistory:'Support history', createNeed:'Share a need',
-      profile:'Your profile', account:'Signed in as', noNeeds:'You have not submitted any needs yet.',
+      profile:'Your profile', account:'Signed in as', noNeeds:'You have not submitted any needs yet.', savedNeeds:'Saved needs', saveNeed:'Save', savedNeed:'Saved', noSavedNeeds:'You have not saved any needs yet.', saveLogin:'Log in to save this need.', saveFailed:'Could not update your saved needs. Please try again.', savedSuccess:'Need added to your saved list.', removedSuccess:'Need removed from your saved list.',
       noSupport:'Your support history will appear here when Wishwell enables verified support transactions.',
       paymentsOff:'Payments are not enabled. No money is collected or transferred through Wishwell yet.',
       publicProfile:'Public profile', publishedNeeds:'Published needs', noPublicNeeds:'This person has no published needs yet.',
@@ -29,7 +29,7 @@
       dashboard:'Мой Wishwell', back:'Назад к заявкам', dashboardTitle:'Ваш Wishwell',
       dashboardIntro:'Управляйте своими потребностями и отслеживайте оказанную помощь.',
       myNeeds:'Мои заявки', supportHistory:'История помощи', createNeed:'Рассказать о потребности',
-      profile:'Ваш профиль', account:'Вы вошли как', noNeeds:'Вы пока не отправляли заявки.',
+      profile:'Ваш профиль', account:'Вы вошли как', noNeeds:'Вы пока не отправляли заявки.', savedNeeds:'Избранное', saveNeed:'В избранное', savedNeed:'В избранном', noSavedNeeds:'Вы пока не сохраняли заявки.', saveLogin:'Войдите, чтобы сохранить заявку.', saveFailed:'Не удалось обновить избранное. Попробуйте ещё раз.', savedSuccess:'Заявка добавлена в избранное.', removedSuccess:'Заявка удалена из избранного.',
       noSupport:'История поддержки появится здесь, когда Wishwell подключит подтверждённые операции помощи.',
       paymentsOff:'Платежи пока не подключены. Wishwell ещё не принимает и не переводит деньги.',
       publicProfile:'Профиль человека', publishedNeeds:'Опубликованные заявки', noPublicNeeds:'У этого человека пока нет опубликованных заявок.',
@@ -44,7 +44,7 @@
       dashboard:'Мой Wishwell', back:'Назад да заявак', dashboardTitle:'Ваша прастора Wishwell',
       dashboardIntro:'Кіруйце сваімі патрэбамі і адсочвайце дапамогу, якую аказваеце.',
       myNeeds:'Мае заяўкі', supportHistory:'Гісторыя дапамогі', createNeed:'Расказаць пра патрэбу',
-      profile:'Ваш профіль', account:'Вы ўвайшлі як', noNeeds:'Вы пакуль не адпраўлялі заявак.',
+      profile:'Ваш профіль', account:'Вы ўвайшлі як', noNeeds:'Вы пакуль не адпраўлялі заявак.', savedNeeds:'Абранае', saveNeed:'У абранае', savedNeed:'У абраным', noSavedNeeds:'Вы пакуль не захоўвалі заяўкі.', saveLogin:'Увайдзіце, каб захаваць заяўку.', saveFailed:'Не ўдалося абнавіць абранае. Паспрабуйце яшчэ раз.', savedSuccess:'Заяўка дададзена ў абранае.', removedSuccess:'Заяўка выдалена з абранага.',
       noSupport:'Гісторыя падтрымкі з’явіцца тут пасля падключэння пацверджаных аперацый дапамогі.',
       paymentsOff:'Плацяжы пакуль не падключаныя. Wishwell яшчэ не прымае і не пераводзіць грошы.',
       publicProfile:'Профіль чалавека', publishedNeeds:'Апублікаваныя заяўкі', noPublicNeeds:'У гэтага чалавека пакуль няма апублікаваных заявак.',
@@ -58,6 +58,7 @@
   };
   const t = key => (copy[lang()] || copy.en)[key] || copy.en[key] || key;
   let activeTab = 'needs';
+  let savedIds = new Set();
 
   function mount() {
     const nav = $('.nav-actions');
@@ -93,6 +94,7 @@
     });
 
     document.addEventListener('click', handlePageNavigation);
+    document.addEventListener('click', handleSaveClick, true);
     document.addEventListener('click', handlePersonClick, true);
     const grid = $('#storyGrid');
     if (grid) new MutationObserver(addPersonLinks).observe(grid, {childList:true,subtree:true});
@@ -103,9 +105,66 @@
       if (!$('#productPage').classList.contains('hidden')) renderRoute();
     });
     client.auth.onAuthStateChange(() => {
+      Promise.resolve().then(refreshSavedIds);
       if (new URLSearchParams(location.search).has('dashboard')) renderDashboard();
     });
+    refreshSavedIds();
     renderRoute();
+  }
+
+
+  async function refreshSavedIds() {
+    const { data: userData } = await client.auth.getUser();
+    const user = userData?.user;
+    if (!user) { savedIds = new Set(); updateSaveButtons(); return; }
+    const { data, error } = await client.from('saved_needs').select('need_id').eq('user_id', user.id);
+    if (error) return;
+    savedIds = new Set((data || []).map(row => row.need_id));
+    updateSaveButtons();
+  }
+
+  function updateSaveButtons() {
+    document.querySelectorAll('[data-save-need]').forEach(button => {
+      const isSaved = savedIds.has(button.dataset.saveNeed);
+      button.setAttribute('aria-pressed', String(isSaved));
+      button.classList.toggle('is-saved', isSaved);
+      const label = button.querySelector('[data-save-label]');
+      if (label) label.textContent = isSaved ? t('savedNeed') : t('saveNeed');
+      button.setAttribute('aria-label', isSaved ? t('savedNeed') : t('saveNeed'));
+      button.title = isSaved ? t('savedNeed') : t('saveNeed');
+    });
+  }
+
+  async function handleSaveClick(event) {
+    const button = event.target.closest('[data-save-need]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    if (button.dataset.busy === '1') return;
+    const { data: userData } = await client.auth.getUser();
+    const user = userData?.user;
+    if (!user) {
+      window.toast?.(t('saveLogin'));
+      $('#loginBtn')?.click();
+      return;
+    }
+    const needId = button.dataset.saveNeed;
+    const wasSaved = savedIds.has(needId);
+    button.dataset.busy = '1';
+    button.disabled = true;
+    const result = wasSaved
+      ? await client.from('saved_needs').delete().eq('user_id', user.id).eq('need_id', needId)
+      : await client.from('saved_needs').insert({ user_id: user.id, need_id: needId });
+    button.disabled = false;
+    delete button.dataset.busy;
+    if (result.error) {
+      window.toast?.(t('saveFailed'));
+      return;
+    }
+    await refreshSavedIds();
+    window.toast?.(wasSaved ? t('removedSuccess') : t('savedSuccess'));
+    if (new URLSearchParams(location.search).has('dashboard')) renderDashboard();
   }
 
   function addPersonLinks() {
@@ -223,9 +282,10 @@
   function money(amount,currency) {
     return Number(amount || 0).toLocaleString(lang()==='ru'?'ru-RU':lang()==='be'?'be-BY':'en-US')+' '+String(currency || 'USD').trim();
   }
-  function needCard(n) {
+  function needCard(n, showSave=false) {
     const place = [n.city,n.country].filter(Boolean).join(', ');
-    return '<article class="product-need-card"><div class="product-need-top"><span class="product-category">'+esc(n.category)+'</span><span class="product-status">'+esc(statusLabel(n.status))+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.item_description || '')+'</p><div class="product-need-meta"><span>'+esc(place)+'</span><strong>'+esc(money(n.target_amount,n.currency))+'</strong></div><a class="product-need-link" href="?need='+encodeURIComponent(n.id)+'">'+esc(t('openNeed'))+' →</a></article>';
+    const save = showSave ? '<button type="button" class="need-save-btn product-save-btn" data-save-need="'+esc(n.id)+'" aria-pressed="'+String(savedIds.has(n.id))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg><span data-save-label>'+esc(savedIds.has(n.id)?t('savedNeed'):t('saveNeed'))+'</span></button>' : '';
+    return '<article class="product-need-card"><div class="product-need-top"><span class="product-category">'+esc(n.category)+'</span><span class="product-status">'+esc(statusLabel(n.status))+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.item_description || '')+'</p><div class="product-need-meta"><span>'+esc(place)+'</span><strong>'+esc(money(n.target_amount,n.currency))+'</strong></div><div class="product-need-actions">'+save+'<a class="product-need-link" href="?need='+encodeURIComponent(n.id)+'">'+esc(t('openNeed'))+' →</a></div></article>';
   }
 
   async function renderDashboard() {
@@ -239,20 +299,31 @@
       $('#productLogin').addEventListener('click',()=>$('#loginBtn')?.click());
       return;
     }
-    const [profileResult, needsResult] = await Promise.all([
+    const [profileResult, needsResult, savedResult] = await Promise.all([
       client.from('profiles').select('display_name,country,bio').eq('id',user.id).maybeSingle(),
-      client.from('needs').select('id,title,item_description,category,country,city,target_amount,currency,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100)
+      client.from('needs').select('id,title,item_description,category,country,city,target_amount,currency,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100),
+      client.from('saved_needs').select('need_id,created_at').eq('user_id',user.id).order('created_at',{ascending:false})
     ]);
-    if (profileResult.error || needsResult.error) {
+    if (profileResult.error || needsResult.error || savedResult.error) {
       root.innerHTML = '<div class="product-empty"><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('failed'))+'</p></div>';
       return;
     }
     const profile = profileResult.data || {};
     const needs = needsResult.data || [];
+    const savedRows = savedResult.data || [];
+    const savedNeedIds = savedRows.map(row=>row.need_id);
+    let savedNeeds = [];
+    if (savedNeedIds.length) {
+      const {data:savedData,error:savedNeedsError} = await client.from('needs').select('id,title,item_description,category,country,city,target_amount,currency,status,created_at').in('id',savedNeedIds).eq('status','published');
+      if (savedNeedsError) { root.innerHTML='<div class="product-empty"><p>'+esc(t('failed'))+'</p></div>'; return; }
+      const savedMap = new Map((savedData||[]).map(need=>[need.id,need]));
+      savedNeeds = savedNeedIds.map(id=>savedMap.get(id)).filter(Boolean);
+    }
+    savedIds = new Set(savedNeedIds);
     const name = profile.display_name || t('member');
     root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('dashboard'))+'</div><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('dashboardIntro'))+'</p><button class="btn btn-primary" id="productCreateNeedTop">'+esc(t('createNeed'))+'</button></div>'+
       '<div class="product-profile-panel"><div class="product-avatar">'+esc((name[0]||'W').toUpperCase())+'</div><div><span class="product-muted">'+esc(t('account'))+'</span><strong>'+esc(name)+'</strong><small>'+esc(user.email||'')+'</small></div></div>'+
-      '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
+      '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="saved" class="'+(activeTab==='saved'?'active':'')+'">'+esc(t('savedNeeds'))+' <span>'+savedNeeds.length+'</span></button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
       '<div id="productTabContent"></div>';
     $('#productCreateNeedTop')?.addEventListener('click',()=>$('#startBtn')?.click());
     $('#productPageContent').addEventListener('click', e => {
@@ -260,14 +331,21 @@
       if (!tab) return;
       activeTab = tab.dataset.tab;
       $('#productPageContent').querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===tab));
-      renderDashboardTab(needs,user.id);
+      renderDashboardTab(needs,user.id,savedNeeds);
     });
     renderDashboardTab(needs,user.id);
   }
 
-  async function renderDashboardTab(needs,userId) {
+  async function renderDashboardTab(needs,userId,savedNeeds=[]) {
     const target = $('#productTabContent');
     if (!target) return;
+    if (activeTab === 'saved') {
+      target.innerHTML = savedNeeds.length
+        ? '<div class="product-need-grid">'+savedNeeds.map(need=>needCard(need,true)).join('')+'</div>'
+        : '<div class="product-empty"><div class="product-empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg></div><h2>'+esc(t('noSavedNeeds'))+'</h2></div>';
+      updateSaveButtons();
+      return;
+    }
     if (activeTab === 'support') {
       target.innerHTML = '<div class="product-empty"><div class="product-empty-icon">↗</div><h2>'+esc(t('supportHistory'))+'</h2><p>'+esc(t('noSupport'))+'</p><p class="product-note">'+esc(t('paymentsOff'))+'</p></div>';
       return;
@@ -276,6 +354,7 @@
       ? '<div class="product-need-grid">'+needs.map(needCard).join('')+'</div>'
       : '<div class="product-empty"><div class="product-empty-icon">＋</div><h2>'+esc(t('noNeeds'))+'</h2><button class="btn btn-primary" id="productCreateNeed">'+esc(t('createNeed'))+'</button></div>';
     $('#productCreateNeed')?.addEventListener('click',()=>$('#startBtn')?.click());
+    updateSaveButtons();
   }
 
   async function renderPerson(personId) {
@@ -296,7 +375,7 @@
     const loc = profile.country || (needs[0]?.country) || t('location');
     root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('publicProfile'))+'</div><div class="product-person-heading"><div class="product-avatar product-avatar-large">'+esc((name[0]||'W').toUpperCase())+'</div><div><h1>'+esc(name)+'</h1><p>'+esc(loc)+'</p></div></div>'+(profile.bio?'<p class="product-person-bio">'+esc(profile.bio)+'</p>':'')+'<span class="product-trust-label">✓ '+esc(t('verified'))+'</span><p class="product-muted">'+esc(t('profileNote'))+'</p></div>'+
       '<div class="product-section-title"><h2>'+esc(t('publishedNeeds'))+'</h2><span>'+needs.length+' '+esc(t('needCount'))+'</span></div>'+
-      (needs.length?'<div class="product-need-grid">'+needs.map(needCard).join('')+'</div>':'<div class="product-empty"><p>'+esc(t('noPublicNeeds'))+'</p></div>')+
+      (needs.length?'<div class="product-need-grid">'+needs.map(need=>needCard(need,true)).join('')+'</div>':'<div class="product-empty"><p>'+esc(t('noPublicNeeds'))+'</p></div>')+
       '<p class="product-privacy">'+esc(t('privacy'))+'</p>';
   }
 

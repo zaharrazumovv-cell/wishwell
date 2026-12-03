@@ -153,3 +153,23 @@
 .product-trust-label{border-radius:999px}
 @media(max-width:620px){.product-profile-panel{border-radius:15px}.product-need-card{padding:20px;border-radius:15px}.product-tabs{gap:4px}.product-tabs button{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.product-need-card,.product-profile-panel{transition:none!important}.product-need-card:hover{transform:none}}
+
+
+/* Saved requests — first-class supporter workflow */
+.story-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.need-save-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:6px 10px;border:1px solid rgba(37,66,47,.13);border-radius:999px;background:rgba(255,255,255,.62);color:#365640;font:inherit;font-size:10px;font-weight:650;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.need-save-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.need-save-btn:hover{transform:translateY(-1px);background:#fff;border-color:rgba(49,95,69,.32)}
+.need-save-btn.is-saved{background:#e8efe5;border-color:#c8d8c3;color:#234b34}
+.need-save-btn.is-saved svg{fill:rgba(49,95,69,.16)}
+.need-save-btn:disabled{opacity:.55;cursor:wait}
+.need-detail-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.need-detail-save{min-height:36px;padding-inline:13px}
+.product-need-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.product-save-btn{flex-shrink:0}
+.product-need-actions .product-need-link{margin:0}
+.product-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.product-tabs button{border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-muted);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.product-tabs button.active{border-color:rgba(49,95,69,.15);background:rgba(49,95,69,.07);color:var(--green)}
+.product-tabs button span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding-inline:5px;border-radius:999px;background:rgba(49,95,69,.08);font-size:10px}
+@media(max-width:620px){.story-card-actions{gap:7px}.need-save-btn{min-height:30px;padding:5px 8px;font-size:9px}.product-need-actions{align-items:flex-start;flex-direction:column}.product-tabs{gap:4px}.product-tabs button{padding:10px 12px}}
