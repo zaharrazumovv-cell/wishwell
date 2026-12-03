@@ -255,3 +255,19 @@
  .need-fundraising-amount{gap:10px}
  .need-fundraising-amount strong{font-size:18px}
 }
+
+
+/* Editable public profile — restrained account controls */
+.product-profile-panel{gap:16px}
+.product-profile-identity{display:grid;gap:3px;min-width:0;flex:1}
+.product-profile-identity strong{overflow-wrap:anywhere}
+.product-profile-edit-button,.product-profile-cancel{border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.55);color:var(--ink);padding:10px 13px;font:650 11px var(--font);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.product-profile-edit-button:hover,.product-profile-cancel:hover{background:var(--green-soft);border-color:#cbd9c9}
+.product-profile-editor{display:grid;gap:14px;margin:-12px 0 24px;padding:22px;border:1px solid rgba(37,66,54,.13);border-radius:16px;background:rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(28,48,35,.04);backdrop-filter:blur(14px)}
+.product-profile-editor-heading strong{font-size:15px;color:var(--ink)}
+.product-profile-editor-heading p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+.product-profile-editor label{display:grid;gap:7px;color:var(--ink);font-size:11px;font-weight:700}
+.product-profile-editor input,.product-profile-editor textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.8);color:var(--ink);font:500 13px/1.5 var(--font);resize:vertical}
+.product-profile-editor input:focus,.product-profile-editor textarea:focus{outline:2px solid rgba(49,95,69,.2);border-color:var(--green)}
+.product-profile-editor-actions{display:flex;justify-content:flex-end;gap:9px}
+@media(max-width:620px){.product-profile-panel{flex-wrap:wrap}.product-profile-edit-button{margin-left:auto}.product-profile-editor{padding:17px}.product-profile-editor-actions>*{flex:1}}

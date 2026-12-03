@@ -12,7 +12,7 @@
   const copy = {
     en: {
       dashboard:'My Wishwell', back:'Back to discover', dashboardTitle:'Your Wishwell space',
-      dashboardIntro:'Manage your needs and keep track of the support you give.',
+      dashboardIntro:'Manage your requests, update your profile and save needs you want to follow.',
       myNeeds:'My needs', supportHistory:'Support history', createNeed:'Share a need',
       profile:'Your profile', account:'Signed in as', noNeeds:'You have not submitted any needs yet.', savedNeeds:'Saved needs', saveNeed:'Save', savedNeed:'Saved', noSavedNeeds:'You have not saved any needs yet.', saveLogin:'Log in to save this need.', saveFailed:'Could not update your saved needs. Please try again.', savedSuccess:'Need added to your saved list.', removedSuccess:'Need removed from your saved list.',
       noSupport:'Your support history will appear here when Wishwell enables verified support transactions.',
@@ -23,11 +23,12 @@
       pending_review:'Under review', draft:'Draft', published:'Published', rejected:'Not approved',
       fulfilled:'Fulfilled', archived:'Archived', needCount:'needs', profileNote:'Only published requests are shown publicly.', requestsOverview:'Request overview', totalRequests:'All requests', publishedCount:'Published', reviewCount:'In review', attentionCount:'Needs attention', reviewNote:'Review note', draftHint:'This draft is visible only to you.', pending_reviewHint:'Your request is being reviewed. It will appear publicly after approval.', publishedHint:'This request is visible in Discover and on your public profile.', rejectedHint:'This request was not approved. Review the note below.', fulfilledHint:'This request has been marked as fulfilled.', archivedHint:'This request is no longer listed publicly.',
       supporterNote:'You can support people and request help with the same account.', updatesTab:'Progress updates', updatesIntro:'Share meaningful progress on your published requests. Public updates appear on the request page.', updateNeed:'Request', updateChooseNeed:'Choose a published request', updateVisibility:'Visibility', updatePublic:'Public', updatePrivate:'Private', updatePrivateHint:'Private updates are not shown publicly.', updateBody:'What has changed?', updatePlaceholder:'Share a concrete update about the request…', updateSubmit:'Publish update', updateMin:'Write at least 5 characters.', updateFailed:'Could not save the update. Please try again.', updateSaved:'Update saved.', updateHistory:'Your updates', noUpdates:'You have not posted any updates yet.', noPublishedForUpdates:'You need a published request before you can post an update.', updateDate:'Posted', progressTitle:'Fundraising progress', progressIntro:'Update the amount collected so far. This figure is reported by the request owner and is not verified by Wishwell.', progressAmount:'Amount collected so far', progressChoose:'Choose a request', progressSave:'Save progress', progressSaved:'Fundraising progress updated.', progressFailed:'Could not update fundraising progress.', progressReported:'Reported by request owner', progressTarget:'Target', progressRaised:'Reported collected', progressEmpty:'No collection progress reported yet.',
+      editProfile:'Edit profile', profileName:'Display name', profileCountry:'Country', profileBio:'Short introduction', profileSave:'Save profile', profileCancel:'Cancel', profileSaved:'Profile updated.', profileSaveFailed:'Could not update your profile. Please try again.', profileVisibility:'Your name, country and introduction are shown on your public profile.', profileNameRequired:'Enter a display name with at least 2 characters.',
       privacy:'Private account information is not shown on this page.'
     },
     ru: {
       dashboard:'Мой Wishwell', back:'Назад к заявкам', dashboardTitle:'Ваш Wishwell',
-      dashboardIntro:'Управляйте своими потребностями и отслеживайте оказанную помощь.',
+      dashboardIntro:'Управляйте заявками, обновляйте профиль и сохраняйте интересующие вас потребности.',
       myNeeds:'Мои заявки', supportHistory:'История помощи', createNeed:'Рассказать о потребности',
       profile:'Ваш профиль', account:'Вы вошли как', noNeeds:'Вы пока не отправляли заявки.', savedNeeds:'Избранное', saveNeed:'В избранное', savedNeed:'В избранном', noSavedNeeds:'Вы пока не сохраняли заявки.', saveLogin:'Войдите, чтобы сохранить заявку.', saveFailed:'Не удалось обновить избранное. Попробуйте ещё раз.', savedSuccess:'Заявка добавлена в избранное.', removedSuccess:'Заявка удалена из избранного.',
       noSupport:'История поддержки появится здесь, когда Wishwell подключит подтверждённые операции помощи.',
@@ -38,11 +39,12 @@
       pending_review:'На проверке', draft:'Черновик', published:'Опубликована', rejected:'Отклонена',
       fulfilled:'Выполнена', archived:'В архиве', needCount:'заявок', profileNote:'Публично отображаются только одобренные заявки.', requestsOverview:'Состояние заявок', totalRequests:'Всего заявок', publishedCount:'Опубликовано', reviewCount:'На проверке', attentionCount:'Требуют внимания', reviewNote:'Комментарий модерации', draftHint:'Этот черновик виден только вам.', pending_reviewHint:'Заявка проходит проверку. После одобрения она появится публично.', publishedHint:'Заявка доступна в разделе поиска и вашем публичном профиле.', rejectedHint:'Заявка не прошла модерацию. Ознакомьтесь с комментарием ниже.', fulfilledHint:'Заявка отмечена как выполненная.', archivedHint:'Заявка больше не отображается публично.',
       supporterNote:'Один аккаунт может одновременно получать помощь и поддерживать других.', updatesTab:'Обновления', updatesIntro:'Рассказывайте о ходе решения опубликованных заявок. Публичные обновления появятся на странице заявки.', updateNeed:'Заявка', updateChooseNeed:'Выберите опубликованную заявку', updateVisibility:'Видимость', updatePublic:'Публичное', updatePrivate:'Приватное', updatePrivateHint:'Приватные обновления не отображаются публично.', updateBody:'Что изменилось?', updatePlaceholder:'Расскажите о конкретном изменении по заявке…', updateSubmit:'Опубликовать обновление', updateMin:'Введите не менее 5 символов.', updateFailed:'Не удалось сохранить обновление. Попробуйте ещё раз.', updateSaved:'Обновление сохранено.', updateHistory:'Ваши обновления', noUpdates:'Вы пока не публиковали обновлений.', noPublishedForUpdates:'Чтобы публиковать обновления, нужна одобренная заявка.', updateDate:'Опубликовано', progressTitle:'Прогресс сбора', progressIntro:'Укажите, сколько уже удалось собрать. Сумма сообщается автором заявки и не проверяется Wishwell.', progressAmount:'Собрано на данный момент', progressChoose:'Выберите заявку', progressSave:'Сохранить прогресс', progressSaved:'Прогресс сбора обновлён.', progressFailed:'Не удалось обновить прогресс сбора.', progressReported:'По данным автора заявки', progressTarget:'Цель', progressRaised:'Сообщено о сборе', progressEmpty:'Автор пока не указал прогресс сбора.',
+      editProfile:'Редактировать профиль', profileName:'Имя для отображения', profileCountry:'Страна', profileBio:'Кратко о себе', profileSave:'Сохранить профиль', profileCancel:'Отмена', profileSaved:'Профиль обновлён.', profileSaveFailed:'Не удалось обновить профиль. Попробуйте ещё раз.', profileVisibility:'Имя, страна и описание будут видны в вашем публичном профиле.', profileNameRequired:'Укажите имя длиной не менее 2 символов.',
       privacy:'Личная информация аккаунта не отображается на этой странице.'
     },
     be: {
       dashboard:'Мой Wishwell', back:'Назад да заявак', dashboardTitle:'Ваша прастора Wishwell',
-      dashboardIntro:'Кіруйце сваімі патрэбамі і адсочвайце дапамогу, якую аказваеце.',
+      dashboardIntro:'Кіруйце заяўкамі, абнаўляйце профіль і захоўвайце патрэбы, за якімі хочаце сачыць.',
       myNeeds:'Мае заяўкі', supportHistory:'Гісторыя дапамогі', createNeed:'Расказаць пра патрэбу',
       profile:'Ваш профіль', account:'Вы ўвайшлі як', noNeeds:'Вы пакуль не адпраўлялі заявак.', savedNeeds:'Абранае', saveNeed:'У абранае', savedNeed:'У абраным', noSavedNeeds:'Вы пакуль не захоўвалі заяўкі.', saveLogin:'Увайдзіце, каб захаваць заяўку.', saveFailed:'Не ўдалося абнавіць абранае. Паспрабуйце яшчэ раз.', savedSuccess:'Заяўка дададзена ў абранае.', removedSuccess:'Заяўка выдалена з абранага.',
       noSupport:'Гісторыя падтрымкі з’явіцца тут пасля падключэння пацверджаных аперацый дапамогі.',
@@ -53,6 +55,7 @@
       pending_review:'На праверцы', draft:'Чарнавік', published:'Апублікавана', rejected:'Адхілена',
       fulfilled:'Выканана', archived:'У архіве', needCount:'заявак', profileNote:'Публічна паказваюцца толькі зацверджаныя заяўкі.', requestsOverview:'Стан заявак', totalRequests:'Усяго заявак', publishedCount:'Апублікавана', reviewCount:'На праверцы', attentionCount:'Патрэбна ўвага', reviewNote:'Каментар мадэрацыі', draftHint:'Гэты чарнавік бачны толькі вам.', pending_reviewHint:'Заяўка праходзіць праверку. Пасля адабрэння яна з’явіцца публічна.', publishedHint:'Заяўка даступная ў пошуку і вашым публічным профілі.', rejectedHint:'Заяўка не прайшла мадэрацыю. Азнаёмцеся з каментарыем ніжэй.', fulfilledHint:'Заяўка пазначана як выкананая.', archivedHint:'Заяўка больш не паказваецца публічна.',
       supporterNote:'Адзін уліковы запіс можа адначасова атрымліваць дапамогу і падтрымліваць іншых.', updatesTab:'Абнаўленні', updatesIntro:'Расказвайце пра ход вырашэння апублікаваных заявак. Публічныя абнаўленні з’явяцца на старонцы заяўкі.', updateNeed:'Заяўка', updateChooseNeed:'Выберыце апублікаваную заяўку', updateVisibility:'Бачнасць', updatePublic:'Публічнае', updatePrivate:'Прыватнае', updatePrivateHint:'Прыватныя абнаўленні не паказваюцца публічна.', updateBody:'Што змянілася?', updatePlaceholder:'Раскажыце пра канкрэтныя змены па заяўцы…', updateSubmit:'Апублікаваць абнаўленне', updateMin:'Увядзіце не менш за 5 сімвалаў.', updateFailed:'Не ўдалося захаваць абнаўленне. Паспрабуйце яшчэ раз.', updateSaved:'Абнаўленне захавана.', updateHistory:'Вашы абнаўленні', noUpdates:'Вы пакуль не публікавалі абнаўленняў.', noPublishedForUpdates:'Каб публікаваць абнаўленні, патрэбна зацверджаная заяўка.', updateDate:'Апублікавана', progressTitle:'Прагрэс збору', progressIntro:'Пазначце, колькі ўжо ўдалося сабраць. Суму паведамляе аўтар заяўкі, Wishwell яе не правярае.', progressAmount:'Сабрана на гэты момант', progressChoose:'Выберыце заяўку', progressSave:'Захаваць прагрэс', progressSaved:'Прагрэс збору абноўлены.', progressFailed:'Не ўдалося абнавіць прагрэс збору.', progressReported:'Паводле звестак аўтара заяўкі', progressTarget:'Мэта', progressRaised:'Паведамлена пра збор', progressEmpty:'Аўтар пакуль не пазначыў прагрэс збору.',
+      editProfile:'Рэдагаваць профіль', profileName:'Імя для адлюстравання', profileCountry:'Краіна', profileBio:'Каротка пра сябе', profileSave:'Захаваць профіль', profileCancel:'Скасаваць', profileSaved:'Профіль абноўлены.', profileSaveFailed:'Не ўдалося абнавіць профіль. Паспрабуйце яшчэ раз.', profileVisibility:'Імя, краіна і апісанне будуць бачныя ў вашым публічным профілі.', profileNameRequired:'Укажыце імя даўжынёй не менш за 2 сімвалы.',
       privacy:'Асабістая інфармацыя ўліковага запісу не паказваецца на гэтай старонцы.'
     }
   };
@@ -84,6 +87,44 @@
     page.className = 'product-page hidden';
     page.innerHTML = '<div class="container product-container"><button class="product-back" id="productBack" type="button">← '+esc(t('back'))+'</button><div id="productPageContent" aria-live="polite"><div class="product-loading">'+esc(t('loading'))+'</div></div></div>';
     main.prepend(page);
+    $('#productPageContent').addEventListener('click', event => {
+      const edit = event.target.closest('[data-profile-edit]');
+      if (edit) {
+        const form = $('#productProfileEditor');
+        form?.classList.remove('hidden');
+        edit.hidden = true;
+        form?.querySelector('[name="display_name"]')?.focus();
+        return;
+      }
+      const cancel = event.target.closest('[data-profile-cancel]');
+      if (cancel) {
+        $('#productProfileEditor')?.classList.add('hidden');
+        $('[data-profile-edit]')?.removeAttribute('hidden');
+        return;
+      }
+    });
+    $('#productPageContent').addEventListener('submit', async event => {
+      const form = event.target.closest('#productProfileEditor');
+      if (!form) return;
+      event.preventDefault();
+      const {data:sessionData} = await client.auth.getSession();
+      const user = sessionData.session?.user;
+      if (!user) { toast(t('profileSaveFailed')); return; }
+      const values = new FormData(form);
+      const displayName = String(values.get('display_name')||'').trim();
+      const country = String(values.get('country')||'').trim();
+      const bio = String(values.get('bio')||'').trim();
+      if (displayName.length < 2) { toast(t('profileNameRequired')); form.querySelector('[name="display_name"]')?.focus(); return; }
+      const submit = form.querySelector('[type="submit]');
+      if (submit) submit.disabled = true;
+      const {data,error} = await client.from('profiles')
+        .update({display_name:displayName,country:country||null,bio:bio||null})
+        .eq('id',user.id).select('id').maybeSingle();
+      if (submit) submit.disabled = false;
+      if (error || !data) { toast(t('profileSaveFailed')); return; }
+      toast(t('profileSaved'));
+      await renderDashboard();
+    });
     $('#productBack').addEventListener('click', () => {
       const url = new URL(location.href);
       url.searchParams.delete('person');
@@ -328,7 +369,8 @@
     const reviewTotal = needs.filter(need=>need.status==='pending_review').length;
     const attentionTotal = needs.filter(need=>need.status==='rejected').length;
     root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('dashboard'))+'</div><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('dashboardIntro'))+'</p><button class="btn btn-primary" id="productCreateNeedTop">'+esc(t('createNeed'))+'</button></div>'+
-      '<div class="product-profile-panel"><div class="product-avatar">'+esc((name[0]||'W').toUpperCase())+'</div><div><span class="product-muted">'+esc(t('account'))+'</span><strong>'+esc(name)+'</strong><small>'+esc(user.email||'')+'</small></div></div>'+
+      '<div class="product-profile-panel"><div class="product-avatar">'+esc((name[0]||'W').toUpperCase())+'</div><div class="product-profile-identity"><span class="product-muted">'+esc(t('account'))+'</span><strong>'+esc(name)+'</strong><small>'+esc(user.email||'')+'</small></div><button type="button" class="product-profile-edit-button" data-profile-edit>'+esc(t('editProfile'))+'</button></div>'+
+      '<form id="productProfileEditor" class="product-profile-editor hidden"><div class="product-profile-editor-heading"><strong>'+esc(t('editProfile'))+'</strong><p>'+esc(t('profileVisibility'))+'</p></div><label>'+esc(t('profileName'))+'<input name="display_name" value="'+esc(profile.display_name||'')+'" required minlength="2" maxlength="60" autocomplete="name"></label><label>'+esc(t('profileCountry'))+'<input name="country" value="'+esc(profile.country||'')+'" maxlength="80" autocomplete="country-name"></label><label>'+esc(t('profileBio'))+'<textarea name="bio" rows="3" maxlength="300">'+esc(profile.bio||'')+'</textarea></label><div class="product-profile-editor-actions"><button type="button" class="product-profile-cancel" data-profile-cancel>'+esc(t('profileCancel'))+'</button><button type="submit" class="btn btn-primary">'+esc(t('profileSave'))+'</button></div></form>'+
       '<section class="product-dashboard-overview" aria-label="'+esc(t('requestsOverview'))+'"><div><span>'+esc(t('totalRequests'))+'</span><strong>'+needs.length+'</strong></div><div><span>'+esc(t('publishedCount'))+'</span><strong>'+publishedTotal+'</strong></div><div><span>'+esc(t('reviewCount'))+'</span><strong>'+reviewTotal+'</strong></div><div><span>'+esc(t('attentionCount'))+'</span><strong>'+attentionTotal+'</strong></div></section>'+
       '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="saved" class="'+(activeTab==='saved'?'active':'')+'">'+esc(t('savedNeeds'))+' <span>'+savedNeeds.length+'</span></button><button type="button" data-tab="updates" class="'+(activeTab==='updates'?'active':'')+'">'+esc(t('updatesTab'))+'</button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
       '<div id="productTabContent"></div>';
