@@ -1808,3 +1808,8 @@ footer{background:#e9ebe3;border-top:1px solid rgba(37,72,48,.12)}
   .wish-preview,.story-card,.promise-grid article{transition:none!important}
   .wish-preview:hover,.story-card:hover,.promise-grid article:hover{transform:none!important}
 }
+
+/* Equalize stacked request cards on narrow screens */
+@media(max-width:520px){
+  .story-card{min-height:282px}
+}
