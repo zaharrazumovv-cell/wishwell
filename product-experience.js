@@ -18,7 +18,7 @@
       noSupport:'Your support history will appear here when Wishwell enables verified support transactions.',
       paymentsOff:'Payments are not enabled. No money is collected or transferred through Wishwell yet.',
       publicProfile:'Public profile', publishedNeeds:'Published needs', noPublicNeeds:'This person has no published needs yet.',
-      member:'Wishwell member', verified:'Reviewed before publication', location:'Location not provided',
+      member:'Wishwell member', verified:'Public requests are reviewed before publication', location:'Location not provided',
       target:'Target cost', openNeed:'View full need', loading:'Loading…', failed:'Could not load this page.',
       pending_review:'Under review', draft:'Draft', published:'Published', rejected:'Not approved',
       fulfilled:'Fulfilled', archived:'Archived', needCount:'needs', profileNote:'Only published requests are shown publicly.',
@@ -33,7 +33,7 @@
       noSupport:'История поддержки появится здесь, когда Wishwell подключит подтверждённые операции помощи.',
       paymentsOff:'Платежи пока не подключены. Wishwell ещё не принимает и не переводит деньги.',
       publicProfile:'Профиль человека', publishedNeeds:'Опубликованные заявки', noPublicNeeds:'У этого человека пока нет опубликованных заявок.',
-      member:'Участник Wishwell', verified:'Заявка прошла модерацию', location:'Местоположение не указано',
+      member:'Участник Wishwell', verified:'Публичные заявки проходят модерацию', location:'Местоположение не указано',
       target:'Ориентировочная стоимость', openNeed:'Открыть заявку', loading:'Загрузка…', failed:'Не удалось загрузить страницу.',
       pending_review:'На проверке', draft:'Черновик', published:'Опубликована', rejected:'Отклонена',
       fulfilled:'Выполнена', archived:'В архиве', needCount:'заявок', profileNote:'Публично отображаются только одобренные заявки.',
@@ -48,7 +48,7 @@
       noSupport:'Гісторыя падтрымкі з’явіцца тут пасля падключэння пацверджаных аперацый дапамогі.',
       paymentsOff:'Плацяжы пакуль не падключаныя. Wishwell яшчэ не прымае і не пераводзіць грошы.',
       publicProfile:'Профіль чалавека', publishedNeeds:'Апублікаваныя заяўкі', noPublicNeeds:'У гэтага чалавека пакуль няма апублікаваных заявак.',
-      member:'Удзельнік Wishwell', verified:'Заяўка прайшла мадэрацыю', location:'Месцазнаходжанне не пазначана',
+      member:'Удзельнік Wishwell', verified:'Публічныя заяўкі праходзяць мадэрацыю', location:'Месцазнаходжанне не пазначана',
       target:'Арыенціровачны кошт', openNeed:'Адкрыць заяўку', loading:'Загрузка…', failed:'Не ўдалося загрузіць старонку.',
       pending_review:'На праверцы', draft:'Чарнавік', published:'Апублікавана', rejected:'Адхілена',
       fulfilled:'Выканана', archived:'У архіве', needCount:'заявак', profileNote:'Публічна паказваюцца толькі зацверджаныя заяўкі.',
@@ -85,6 +85,7 @@
     });
 
     document.addEventListener('click', handlePersonClick, true);
+    document.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-open-person=\"1\"]')) { event.preventDefault(); handlePersonClick(event); } }, true);
     const grid = $('#storyGrid');
     if (grid) new MutationObserver(addPersonLinks).observe(grid, {childList:true,subtree:true});
     addPersonLinks();
@@ -147,7 +148,7 @@
       section.classList.toggle('hidden', section.id !== 'productPage');
     });
     $('#productPage').classList.remove('hidden');
-    window.scrollTo({top:0,behavior:'instant'});
+    window.scrollTo(0,0);
   }
 
   function statusLabel(status) { return t(status) || status; }
@@ -181,10 +182,11 @@
     const profile = profileResult.data || {};
     const needs = needsResult.data || [];
     const name = profile.display_name || t('member');
-    root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('dashboard'))+'</div><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('dashboardIntro'))+'</p></div>'+
+    root.innerHTML = '<div class="product-page-heading"><div class="product-eyebrow">'+esc(t('dashboard'))+'</div><h1>'+esc(t('dashboardTitle'))+'</h1><p>'+esc(t('dashboardIntro'))+'</p><button class="btn btn-primary" id="productCreateNeedTop">'+esc(t('createNeed'))+'</button></div>'+
       '<div class="product-profile-panel"><div class="product-avatar">'+esc((name[0]||'W').toUpperCase())+'</div><div><span class="product-muted">'+esc(t('account'))+'</span><strong>'+esc(name)+'</strong><small>'+esc(user.email||'')+'</small></div></div>'+
       '<div class="product-tabs"><button type="button" data-tab="needs" class="'+(activeTab==='needs'?'active':'')+'">'+esc(t('myNeeds'))+' <span>'+needs.length+'</span></button><button type="button" data-tab="support" class="'+(activeTab==='support'?'active':'')+'">'+esc(t('supportHistory'))+'</button></div>'+
       '<div id="productTabContent"></div>';
+    $('#productCreateNeedTop')?.addEventListener('click',()=>$('#startBtn')?.click());
     $('#productPageContent').addEventListener('click', e => {
       const tab = e.target.closest('[data-tab]');
       if (!tab) return;
@@ -235,6 +237,7 @@
     const params = new URLSearchParams(location.search);
     if (params.has('dashboard')) renderDashboard();
     else if (params.has('person')) renderPerson(params.get('person'));
+    else if (params.has('need')) { $('#productPage').classList.add('hidden'); }
     else {
       $('#productPage').classList.add('hidden');
       document.querySelectorAll('#main > section').forEach(section => {
