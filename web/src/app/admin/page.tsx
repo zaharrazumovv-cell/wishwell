@@ -51,7 +51,7 @@ export default async function AdminPage({searchParams}:Props) {
   const statusCounts:Record<StatusFilter,number>={all:rows.length,pending_review:count("pending_review"),published:count("published"),rejected:count("rejected"),fulfilled:count("fulfilled")};
 
   return <main className="container admin-page">
-    <div className="dashboard-heading"><div><div className="eyebrow"><span /> {t(locale,"adminEyebrow")}</div><h1>{t(locale,"adminTitle")}</h1><p>{t(locale,"adminIntro")}</p></div><div className="admin-account"><span>{user.email}</span><Link href="/dashboard">{t(locale,"account")} ↗</Link></div></div>
+    <div className="dashboard-heading"><div><div className="eyebrow"><span /> {t(locale,"adminEyebrow")}</div><h1>{t(locale,"adminTitle")}</h1><p>{t(locale,"adminIntro")}</p></div><div className="admin-account"><span>{user.email}</span><Link href="/dashboard">{t(locale,"account")} ↗</Link><Link href={`/admin?status=${activeStatus}${query ? `&q=${encodeURIComponent(query)}` : ""}`}>{t(locale,"refresh")} ↻</Link></div></div>
     {result && messages[result] ? <div className={result==="published"||result==="rejected" ? "notice" : "error-notice"}>{messages[result]}</div> : null}
     <section className="stats-grid admin-stats"><article><small>{t(locale,"awaitingReview")}</small><strong>{count("pending_review")}</strong></article><article><small>{t(locale,"published")}</small><strong>{count("published")}</strong></article><article><small>{t(locale,"rejected")}</small><strong>{count("rejected")}</strong></article><article><small>{t(locale,"fulfilled")}</small><strong>{count("fulfilled")}</strong></article></section>
     <section className="admin-panel">
@@ -59,7 +59,7 @@ export default async function AdminPage({searchParams}:Props) {
       <nav className="admin-status-tabs" aria-label="Filter moderation requests">
         {statuses.map((status)=><Link key={status} className={activeStatus===status ? "active" : ""} href={`/admin?status=${status}${query ? `&q=${encodeURIComponent(query)}` : ""}`}>{tabLabels[status]} <span>{statusCounts[status]}</span></Link>)}
       </nav>
-      <form method="get" className="admin-filter-form"><input type="hidden" name="status" value={activeStatus}/><input name="q" defaultValue={query} placeholder={t(locale,"searchRequests")} aria-label={t(locale,"searchRequests")}/><button className="button button-ghost button-small" type="submit">{t(locale,"search")}</button>{query ? <Link className="back-link" href={`/admin?status=${activeStatus}`}>Clear</Link> : null}</form>
+      <form method="get" className="admin-filter-form"><input type="hidden" name="status" value={activeStatus}/><input name="q" defaultValue={query} placeholder={t(locale,"searchRequests")} aria-label={t(locale,"searchRequests")}/><button className="button button-ghost button-small" type="submit">{t(locale,"searchButton")}</button>{query ? <Link className="back-link" href={`/admin?status=${activeStatus}`}>{t(locale,"clearSearch")}</Link> : null}</form>
       {needsError ? <div className="error-notice">{t(locale,"adminLoadError")}</div> : null}
       {visible.length ? <div className="admin-request-list">{visible.map((row)=>{
         const author=names.get(row.owner_id) || t(locale,"member");
