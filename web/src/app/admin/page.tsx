@@ -49,6 +49,7 @@ export default async function AdminPage({searchParams}:Props) {
   });
   const tabLabels:Record<StatusFilter,string>={all:t(locale,"allStatuses"),pending_review:t(locale,"pendingTab"),published:t(locale,"publishedTab"),rejected:t(locale,"rejectedTab"),fulfilled:t(locale,"fulfilledTab")};
   const statusCounts:Record<StatusFilter,number>={all:rows.length,pending_review:count("pending_review"),published:count("published"),rejected:count("rejected"),fulfilled:count("fulfilled")};
+  const statusLabels:Record<string,string>={pending_review:t(locale,"statusPending"),published:t(locale,"statusPublished"),rejected:t(locale,"statusRejected"),fulfilled:t(locale,"statusFulfilled"),draft:t(locale,"statusDraft"),archived:t(locale,"statusArchived")};
 
   return <main className="container admin-page">
     <div className="dashboard-heading"><div><div className="eyebrow"><span /> {t(locale,"adminEyebrow")}</div><h1>{t(locale,"adminTitle")}</h1><p>{t(locale,"adminIntro")}</p></div><div className="admin-account"><span>{user.email}</span><Link href="/dashboard">{t(locale,"account")} ↗</Link><Link href={`/admin?status=${activeStatus}${query ? `&q=${encodeURIComponent(query)}` : ""}`}>{t(locale,"refresh")} ↻</Link></div></div>
@@ -66,7 +67,7 @@ export default async function AdminPage({searchParams}:Props) {
         const location=[row.city,row.country].filter(Boolean).join(", ");
         const pending=row.status==="pending_review";
         return <article className="admin-request" key={row.id}>
-          <div className="admin-request-heading"><div><span className="category">{t(locale,({Education:"education",Creative:"creative",Essential:"essential",Community:"community"} as Record<string,string>)[row.category] || row.category)}</span><h3>{row.title}</h3><small>{t(locale,"by")} {author} · {location || t(locale,"locationMissing")} · {date(row.created_at,locale)}</small></div><span className={`status status-${row.status}`}>{row.status.replaceAll("_"," ")}</span></div>
+          <div className="admin-request-heading"><div><span className="category">{t(locale,({Education:"education",Creative:"creative",Essential:"essential",Community:"community"} as Record<string,string>)[row.category] || row.category)}</span><h3>{row.title}</h3><small>{t(locale,"by")} {author} · {location || t(locale,"locationMissing")} · {date(row.created_at,locale)}</small></div><span className={`status status-${row.status}`}>{statusLabels[row.status] || row.status.replaceAll("_"," ")}</span></div>
           <div className="admin-request-details"><div><small>{t(locale,"specificNeed")}</small><p>{row.item_description}</p><small>{t(locale,"theStory")}</small><p className="admin-story">{row.story}</p>{row.rejection_reason ? <p className="admin-reason">{row.rejection_reason}</p> : null}</div><aside><small>{t(locale,"targetAmount")}</small><strong>{money(row.target_amount,row.currency,locale)}</strong><small>{t(locale,"requestId")}</small><code>{row.id}</code></aside></div>
           {pending ? <div className="admin-review-actions">
             <form action={reviewNeed}><input type="hidden" name="need_id" value={row.id}/><input type="hidden" name="decision" value="published"/><button className="button button-primary button-small" type="submit">{t(locale,"approve")}</button></form>
