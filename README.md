@@ -6,13 +6,13 @@ Wishwell is a needs-based sponsorship platform. People share specific needs, and
 
 ## Active application and migration
 
-The root of this repository still contains the original GitHub Pages MVP. The new full-stack application is being built in the **web/** directory using Next.js App Router, React, TypeScript, Node.js and Supabase SSR.
+The root of this repository retains the original GitHub Pages MVP as a fallback. The primary full-stack application is the **web/** directory, built with Next.js App Router, React, TypeScript, Node.js and Supabase SSR.
 
 - Existing site: root-level index.html, styles.css, app.js, admin.html.
 - New application: web/
 - Existing data/auth: Supabase PostgreSQL and Supabase Auth (preserved; additive migrations are tracked in `supabase/migrations` and applied separately).
 - New deployment target: Vercel with Root Directory set to web.
-- Do not switch production traffic from GitHub Pages until the migration checklist below is complete.
+- The original Pages site remains available as a fallback until the new deployment passes final browser and account-flow QA.
 
 ## Current features in the original MVP
 
@@ -29,11 +29,11 @@ The root of this repository still contains the original GitHub Pages MVP. The ne
 
 ## Migration status
 
-The Next.js application now includes the public homepage/feed with category filters and search, published request detail pages, public person profiles, Supabase cookie-based SSR clients, email/password sign-in and sign-up, auth callback, sign-out, request submission into the existing moderation queue, a recipient dashboard, a first admin moderation workspace using the existing secure RPC, and supporter saved requests with owner-scoped RLS.
+The Next.js application now includes the full public landing page and feed, localized EN/RU/BE experience, category filters and search, request detail pages, public person profiles, email/password sign-in and sign-up, auth callback and sign-out, request submission into the existing moderation queue, a recipient/supporter dashboard with profile editing, saved requests and support-history placeholder, admin moderation with status filters, search and audit history, legacy URL redirects, and the original teal/Manrope visual identity. The application uses the existing Supabase project and its existing users and requests.
 
 Completed on 2026-12-03: read-only audit of live RLS policies, table/column grants and privileged functions; applied least-privilege grants and restricted trigger-function execution; verified anonymous and authenticated published-feed reads and confirmed clients cannot update status or reviewer fields. Supabase still reports leaked-password protection disabled; the authenticated-only moderation RPC remains an intentional SECURITY DEFINER function with an internal admin check.
 
-Still required before cutover: verified support history, request updates and evidence, full RU/BE localization, complete moderation and account-management parity, mobile/accessibility QA, remaining security hardening, production environment configuration, and Vercel deployment verification.
+Still required before public cutover: real verified support history, request updates and purchase evidence, final desktop/mobile visual QA, Supabase Auth redirect-URL allowlisting for the Vercel domain, leaked-password protection, and final security/accessibility review. Payments remain intentionally disabled.
 
 ## Payments and financial operations
 
