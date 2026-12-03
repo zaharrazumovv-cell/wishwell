@@ -10,7 +10,7 @@ The root of this repository still contains the original GitHub Pages MVP. The ne
 
 - Existing site: root-level index.html, styles.css, app.js, admin.html.
 - New application: web/
-- Existing data/auth: Supabase PostgreSQL and Supabase Auth (preserved; no schema migration is performed by the new app).
+- Existing data/auth: Supabase PostgreSQL and Supabase Auth (preserved; additive migrations are tracked in `supabase/migrations` and applied separately).
 - New deployment target: Vercel with Root Directory set to web.
 - Do not switch production traffic from GitHub Pages until the migration checklist below is complete.
 
@@ -33,7 +33,7 @@ The Next.js application now includes the public homepage/feed with category filt
 
 Completed on 2026-12-03: read-only audit of live RLS policies, table/column grants and privileged functions; applied least-privilege grants and restricted trigger-function execution; verified anonymous and authenticated published-feed reads and confirmed clients cannot update status or reviewer fields. Supabase still reports leaked-password protection disabled; the authenticated-only moderation RPC remains an intentional SECURITY DEFINER function with an internal admin check.
 
-Still required before cutover: profile editing, sponsor-side saved requests and verified support history, request updates and evidence, full RU/BE localization, complete moderation and account-management parity, mobile/accessibility QA, security review, production environment configuration, and Vercel deployment verification.
+Still required before cutover: profile editing, verified support history, request updates and evidence, full RU/BE localization, complete moderation and account-management parity, mobile/accessibility QA, remaining security hardening, production environment configuration, and Vercel deployment verification.
 
 ## Payments and financial operations
 
