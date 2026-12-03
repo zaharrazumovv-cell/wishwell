@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Need } from "@/lib/types";
 import { NeedExplorer } from "@/components/need-explorer";
@@ -26,8 +27,16 @@ async function getHomeData():Promise<{needs:Need[];savedNeedIds:string[];isAuthe
   }
 }
 
-export default async function HomePage() {
-  const [{needs,savedNeedIds,isAuthenticated},locale]=await Promise.all([getHomeData(),getLocale()]);
+type HomeProps={searchParams:Promise<Record<string,string|string[]|undefined>>};
+
+export default async function HomePage({searchParams}:HomeProps) {
+  const [{needs,savedNeedIds,isAuthenticated},locale,params]=await Promise.all([getHomeData(),getLocale(),searchParams]);
+  const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const legacyNeed=typeof params.need==="string" ? params.need : "";
+  const legacyPerson=typeof params.person==="string" ? params.person : "";
+  if(uuidPattern.test(legacyNeed)) redirect(`/needs/${legacyNeed}`);
+  if(uuidPattern.test(legacyPerson)) redirect(`/people/${legacyPerson}`);
+  if(params.dashboard==="1") redirect("/dashboard");
   return <main>
     <section className="hero"><div className="container hero-grid">
       <div className="hero-copy"><div className="eyebrow"><span /> {t(locale,"heroEyebrow")}</div>
@@ -61,5 +70,6 @@ export default async function HomePage() {
     <section className="section container promise" id="promise"><div className="section-heading"><div><div className="eyebrow"><span /> {t(locale,"promiseEyebrow")}</div><h2>{t(locale,"promiseTitle")}<br /><em>{t(locale,"promiseAccent")}</em></h2></div><p>{t(locale,"promiseText")}</p></div>
       <div className="promise-grid"><article><span>◇</span><h3>{t(locale,"carefulReview")}</h3><p>{t(locale,"carefulReviewText")}</p></article><article><span>◎</span><h3>{t(locale,"specificCosts")}</h3><p>{t(locale,"specificCostsText")}</p></article><article><span>▤</span><h3>{t(locale,"evidence")}</h3><p>{t(locale,"evidenceText")}</p></article><article><span>♡</span><h3>{t(locale,"dignity")}</h3><p>{t(locale,"dignityText")}</p></article></div>
     </section>
+    <section className="section closing-section"><div className="container closing-inner"><div className="eyebrow"><span /> {t(locale,"closingEyebrow")}</div><h2>{t(locale,"closingTitle")}<br /><em>{t(locale,"closingAccent")}</em></h2><p>{t(locale,"closingText")}</p><div className="hero-actions"><Link className="button button-primary" href="/needs/new">{t(locale,"shareWish")} <span>↗</span></Link><Link className="button button-ghost" href="#discover">{t(locale,"explore")}</Link></div></div></section>
   </main>;
 }
