@@ -115,7 +115,7 @@
       const country = String(values.get('country')||'').trim();
       const bio = String(values.get('bio')||'').trim();
       if (displayName.length < 2) { toast(t('profileNameRequired')); form.querySelector('[name="display_name"]')?.focus(); return; }
-      const submit = form.querySelector('[type="submit]');
+      const submit = form.querySelector('[type="submit"]');
       if (submit) submit.disabled = true;
       const {data,error} = await client.from('profiles')
         .update({display_name:displayName,country:country||null,bio:bio||null})
