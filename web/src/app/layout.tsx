@@ -15,7 +15,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <header className="site-header"><div className="container nav-wrap">
         <Link className="brand" href="/" aria-label="Wishwell home"><span className="brand-mark">w</span><span>wishwell</span></Link>
         <nav className="main-nav" aria-label="Main navigation"><Link href="/#discover">Discover</Link><Link href="/#how">How it works</Link><Link href="/#promise">Our promise</Link></nav>
-        <div className="nav-actions"><Link className="nav-login" href="/auth">Log in</Link><Link className="button button-primary button-small" href="/auth?mode=signup">Share a wish <span>↗</span></Link></div>
+        <div className="nav-actions"><Link className="nav-login" href="/auth">Log in</Link><Link className="button button-primary button-small" href="/needs/new">Share a wish <span>↗</span></Link></div>
       </div></header>
       {children}
       <footer className="site-footer"><div className="container footer-inner">
