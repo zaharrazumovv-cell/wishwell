@@ -92,7 +92,6 @@
     });
 
     document.addEventListener('click', handlePersonClick, true);
-    document.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-open-person=\"1\"]')) { event.preventDefault(); handlePersonClick(event); } }, true);
     const grid = $('#storyGrid');
     if (grid) new MutationObserver(addPersonLinks).observe(grid, {childList:true,subtree:true});
     addPersonLinks();
@@ -112,13 +111,15 @@
       if (node.dataset.personLink === '1') return;
       const card = node.closest('[data-need-id]');
       if (!card) return;
-      node.dataset.personLink = '1';
-      node.classList.add('story-person-name');
-      node.setAttribute('role','button');
-      node.setAttribute('tabindex','0');
-      node.setAttribute('aria-label','Open author profile');
-      node.dataset.openPerson = '1';
-      node.dataset.needId = card.dataset.needId;
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.className = node.className + ' story-person-name';
+      link.textContent = node.textContent;
+      link.dataset.personLink = '1';
+      link.dataset.openPerson = '1';
+      link.dataset.needId = card.dataset.needId;
+      link.setAttribute('aria-label','Open author profile');
+      node.replaceWith(link);
     });
   }
 
