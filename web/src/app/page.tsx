@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Need } from "@/lib/types";
+import { NeedExplorer } from "@/components/need-explorer";
 
 async function getPublishedNeeds(): Promise<Need[]> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return [];
@@ -44,13 +45,7 @@ export default async function HomePage() {
     <section className="principles"><div className="container principles-grid"><p><b>01</b>A clearly defined need</p><p><b>02</b>A transparent target cost</p><p><b>03</b>A record of what was bought</p></div></section>
     <section className="section container discover" id="discover">
       <div className="section-heading"><div><div className="eyebrow"><span /> DISCOVER</div><h2>Support a need.<br /><em>Change what comes next.</em></h2></div><p>Browse published requests and choose a specific item or service to support. Every listing shown here comes from the live Wishwell platform.</p></div>
-      {needs.length ? <div className="need-grid">{needs.map((need) => <article className="need-card" key={need.id}>
-        <div className="need-card-top"><span className="avatar">{(need.profile?.display_name || "W").slice(0,1).toUpperCase()}</span><span className="need-owner"><Link href={`/people/${need.owner_id}`}><strong>{need.profile?.display_name || "Wishwell member"}</strong></Link><small>{[need.city,need.country].filter(Boolean).join(", ")}</small></span><span className="category">{need.category}</span></div>
-        <div className="need-card-body"><h3>{need.title}</h3><p>{need.story.length>150 ? need.story.slice(0,150).trim()+"…" : need.story}</p>
-          <div className="need-item"><small>SPECIFIC NEED</small><strong>{need.item_description}</strong></div>
-          <div className="need-card-footer"><span>Published request</span><strong>{formatAmount(need.target_amount,need.currency)}</strong></div>
-          <Link className="card-link" href={`/needs/${need.id}`}>View request <span>→</span></Link>
-        </div></article>)}</div> : <div className="empty-feed"><span className="empty-icon">↗</span><h3>No published needs to show yet</h3><p>New requests will appear here after they pass moderation.</p></div>}
+      <NeedExplorer needs={needs} />
     </section>
     <section className="section how-section" id="how"><div className="container how-grid">
       <div className="how-visual"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="how-mark">w</span><small>NEED → ACTION</small></div>
