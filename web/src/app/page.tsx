@@ -37,8 +37,8 @@ export default async function HomePage({searchParams}:HomeProps) {
   if(uuidPattern.test(legacyNeed)) redirect(`/needs/${legacyNeed}`);
   if(uuidPattern.test(legacyPerson)) redirect(`/people/${legacyPerson}`);
   if(params.dashboard==="1") redirect("/dashboard");
-  return <main>
-    <section className="hero"><div className="container hero-grid">
+  return <main id="main">
+    <section className="hero" id="home"><div className="container hero-grid">
       <div className="hero-copy"><div className="eyebrow"><span /> {t(locale,"heroEyebrow")}</div>
         <h1>{t(locale,"heroTitle")}<br /><em>{t(locale,"heroTitleAccent")}</em></h1>
         <p className="hero-lede">{t(locale,"heroText")}</p>
