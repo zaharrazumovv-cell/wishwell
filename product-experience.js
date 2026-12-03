@@ -249,7 +249,7 @@
     else {
       $('#productPage').classList.add('hidden');
       document.querySelectorAll('#main > section').forEach(section => {
-        if (section.id !== 'needDetailPage') section.classList.remove('hidden');
+        if (section.id !== 'needDetailPage' && section.id !== 'productPage') section.classList.remove('hidden');
       });
     }
   }
