@@ -224,7 +224,7 @@ if (name.length < 1 || name.length > 60) {
   return;
 }
 
-if (item.length < 5 || item.length > 140) {
+if (item.length < 5 || item.length > 240) {
   toast('Item description must contain 5–140 characters.');
   return;
 }
@@ -253,7 +253,7 @@ if (country.length < 2 || country.length > 80 || city.length > 80 || story.lengt
 
     const payload = {
       owner_id: currentUser.id,
-      title: item.length >= 10 ? item : 'Help needed: ' + item,
+      title: item.length >= 10 ? item.slice(0, 140) : 'Help needed: ' + item,
       story,
       item_description: item,
       category,
